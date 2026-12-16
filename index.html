@@ -14,19 +14,24 @@
   </script>
   <title>Georgios Papadopoulos - Senior AI Engineer</title>
   <meta name="description" content="Georgios Papadopoulos, Senior AI Engineer in Thessaloniki: production-grade generative AI, computer vision and ML systems.">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/demo.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="#top">Georgios Papadopoulos</a>
+      <a class="brand" href="#top" aria-label="Georgios Papadopoulos, top of page"><span class="monogram" aria-hidden="true">GP</span><span class="full">Georgios Papadopoulos</span></a>
       <nav aria-label="Main">
         <a href="#about">About</a>
         <a href="#systems">Production systems</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Open source</a>
+        <a href="#demo">Try it</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
@@ -35,60 +40,80 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top">
-      <img class="portrait" src="assets/me.jpg" width="176" height="176" alt="Portrait of Georgios Papadopoulos">
-      <div>
-        <p class="name">Georgios Papadopoulos</p>
-        <p class="kicker">Senior AI Engineer &middot; Thessaloniki, Greece</p>
-        <h1>Production-grade AI: from data pipelines to deployed generative and vision systems.</h1>
-        <p class="lead">I build and ship LLM and RAG applications, computer vision and multimodal models, and the pipelines, services and infrastructure that keep them running.</p>
-        <p class="cta">
-          <a class="btn primary" href="#systems">Production systems</a>
-          <a class="btn ext" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new window)</span></a>
-          <a class="btn ext" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
-          <a class="btn" href="#publications">Publications</a>
-        </p>
+    <section class="hero" id="top">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <img class="portrait" src="assets/img/me.webp" width="240" height="240" alt="Portrait of Georgios Papadopoulos" fetchpriority="high">
+        <div>
+          <p class="name">Georgios Papadopoulos</p>
+          <p class="kicker">Senior AI Engineer &middot; Thessaloniki, Greece</p>
+          <h1><span class="accent">Production-grade AI,</span> from data pipelines to deployed systems.</h1>
+          <p class="lead">I build and ship LLM and RAG applications, computer vision and multimodal models, and the pipelines, services and infrastructure that keep them running.</p>
+          <p class="cta">
+            <a class="btn primary" href="#systems">Production systems</a>
+            <a class="btn" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new window)</span></a>
+            <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
+            <a class="btn" href="#publications">Publications</a>
+            <a class="btn" href="#contact">Contact</a>
+          </p>
+        </div>
       </div>
     </section>
 
     <section class="wrap" id="about">
-      <h2>About</h2>
-      <p>I am a Senior AI Engineer specialising in production-grade AI systems, with strong experience in generative AI, computer vision and scalable ML pipelines. I design and deploy end-to-end solutions, from LLM-based applications and retrieval-augmented generation (RAG) to multimodal systems. I have written more than 20 proposals across EU projects, open calls and tenders, and in funded projects I have worked either as AI engineer or as project manager and proposal writer. I also develop internal LLMs and AI agents.</p>
-      <ul class="chips" aria-label="Core skills">
+      <h2 data-reveal>About</h2>
+      <p data-reveal>I am a Senior AI Engineer specialising in production-grade AI systems, with strong experience in generative AI, computer vision and scalable ML pipelines. I design and deploy end-to-end solutions, from LLM-based applications and retrieval-augmented generation (RAG) to multimodal systems. I have written more than 20 proposals across EU projects, open calls and tenders, and in funded projects I have worked either as AI engineer or as project manager and proposal writer. I also develop internal LLMs and AI agents.</p>
+      <ul class="chips" aria-label="Core skills" data-reveal>
         <li>Python</li><li>PyTorch</li><li>LLMs &amp; RAG</li><li>Computer vision</li><li>LangChain / LangGraph</li><li>Hugging Face</li><li>FastAPI</li><li>Docker</li><li>AWS / Azure</li><li>Geospatial &amp; satellite data</li>
       </ul>
     </section>
 
     <section class="wrap" id="systems">
-      <h2>Production systems</h2>
-      <p class="note">Systems I designed and delivered. Screenshots and demos can only be shown where the owner has cleared them.</p>
+      <h2 data-reveal>Production systems</h2>
+      <p class="note" data-reveal>Systems I designed and delivered. Screenshots and demos of these systems can only be shown where cleared, so none are shown here.</p>
       <div class="grid two">
 
-        <article class="card">
+        <article class="card" data-reveal>
           <h3>Internal knowledge assistant (LLM + RAG)</h3>
-          <ol class="flow" aria-label="Pipeline"><li>Documents</li><li>Embeddings</li><li>Vector DB</li><li>LLaMA</li><li>API</li></ol>
-          <p>An LLM assistant for internal knowledge management and HR automation, built on retrieval-augmented generation with embeddings and a vector database, and integrated into backends through API services. Prompt and context-management strategies keep answers reliable and reduce hallucinations.</p>
+          <ol class="flow" aria-label="Pipeline: internal knowledge assistant"><li>Documents</li><li>Embeddings</li><li>Vector DB</li><li>LLaMA</li><li>API</li></ol>
+          <p>An LLM assistant for internal knowledge management and HR automation, built on retrieval-augmented generation with embeddings and a vector database.</p>
+          <details>
+            <summary>More detail</summary>
+            <p>It is integrated into backends through API services. Prompt and context-management strategies keep answers reliable and reduce hallucinations.</p>
+          </details>
           <ul class="tags"><li>LLaMA</li><li>RAG</li><li>Vector databases</li><li>Prompt engineering</li></ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal>
           <h3>Agricultural and geospatial AI from satellite imagery</h3>
-          <ol class="flow" aria-label="Pipeline"><li>Satellite imagery</li><li>Data pipelines</li><li>Models</li><li>Agri insights</li></ol>
-          <p>Production AI for agricultural and geospatial applications, built on satellite imagery and large-scale data pipelines, developed together with agronomists and Earth Observation experts.</p>
+          <ol class="flow" aria-label="Pipeline: agricultural and geospatial AI"><li>Satellite imagery</li><li>Data pipelines</li><li>Models</li><li>Agri insights</li></ol>
+          <p>Production AI for agricultural and geospatial applications, built on satellite imagery and large-scale data pipelines.</p>
+          <details>
+            <summary>More detail</summary>
+            <p>Developed together with agronomists and Earth Observation experts.</p>
+          </details>
           <ul class="tags"><li>Earth Observation</li><li>Geospatial data</li><li>Python</li></ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal>
           <h3>End-to-end ML pipelines</h3>
-          <ol class="flow" aria-label="Pipeline"><li>Ingest (S3, APIs, EO)</li><li>Train</li><li>Deploy</li><li>Monitor</li></ol>
-          <p>Pipelines from data ingestion to model deployment and monitoring, combining structured, unstructured and geospatial sources. Inference is containerised and served through REST APIs, with CWL-based workflow orchestration.</p>
+          <ol class="flow" aria-label="Pipeline: end-to-end ML pipelines"><li>Ingest (S3, APIs, EO)</li><li>Train</li><li>Deploy</li><li>Monitor</li></ol>
+          <p>Pipelines from data ingestion to model deployment and monitoring, combining structured, unstructured and geospatial sources.</p>
+          <details>
+            <summary>More detail</summary>
+            <p>Inference is containerised and served through REST APIs, with CWL-based workflow orchestration.</p>
+          </details>
           <ul class="tags"><li>Docker</li><li>CWL workflows</li><li>FastAPI</li><li>AWS</li><li>Azure</li><li>HPC</li></ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal>
           <h3>Gesture recognition and vision-language systems</h3>
-          <ol class="flow" aria-label="Pipeline"><li>Data &amp; benchmarks</li><li>Model</li><li>Runtime</li><li>Publication</li></ol>
-          <p>Datasets and benchmarks for gesture recognition and spatial vision-language tasks (published, see below), with baseline models and a real-time ONNX runtime for VR.</p>
+          <ol class="flow" aria-label="Pipeline: gesture recognition and vision-language systems"><li>Data &amp; benchmarks</li><li>Model</li><li>Runtime</li><li>Publication</li></ol>
+          <p>Datasets and benchmarks for gesture recognition and spatial vision-language tasks (published, see below).</p>
+          <details>
+            <summary>More detail</summary>
+            <p>It also includes baseline models and a real-time ONNX runtime for VR.</p>
+          </details>
           <ul class="tags"><li>PyTorch</li><li>Transformers</li><li>ONNX</li><li>Unity / WebXR</li></ul>
         </article>
 
@@ -96,10 +121,10 @@
     </section>
 
     <section class="wrap" id="experience">
-      <h2>Experience</h2>
+      <h2 data-reveal>Experience</h2>
       <ol class="jobs">
-        <li>
-          <div class="jobhead"><h3>Senior AI Engineer, AgroApps</h3><span>Jul 2025 &ndash; present</span></div>
+        <li data-reveal>
+          <div class="jobhead"><h3>Senior AI Engineer, AgroApps</h3><span class="when">Jul 2025 &ndash; present</span></div>
           <ul>
             <li>Designed and deployed production AI systems for agricultural and geospatial applications, using satellite imagery and large-scale data pipelines.</li>
             <li>AI engineer in more than 7 projects (open calls, EU projects and tenders); wrote the remainder of my proposals here, more than 20 in total across both roles.</li>
@@ -110,8 +135,8 @@
             <li>Optimised model inference and deployment through containerisation (Docker) and efficient serving and CWL-based workflow orchestration.</li>
           </ul>
         </li>
-        <li>
-          <div class="jobhead"><h3>AI Researcher, Visual Computing Lab, CERTH-ITI</h3><span>Jan 2022 &ndash; Jun 2025</span></div>
+        <li data-reveal>
+          <div class="jobhead"><h3>AI Researcher, Visual Computing Lab, CERTH-ITI</h3><span class="when">Jan 2022 &ndash; Jun 2025</span></div>
           <ul>
             <li>Led the design and implementation of computer vision and multimodal ML systems for gesture recognition and vision-language tasks.</li>
             <li>Project manager for INFINITY on behalf of CERTH, leading a team of 3.</li>
@@ -121,78 +146,181 @@
             <li>Developed datasets, benchmarks and models for research and applied systems.</li>
           </ul>
         </li>
-        <li>
-          <div class="jobhead"><h3>Software Developer, NRDC-GR</h3><span>Oct 2020 &ndash; Mar 2021</span></div>
+        <li data-reveal>
+          <div class="jobhead"><h3>Software Developer, NRDC-GR</h3><span class="when">Oct 2020 &ndash; Mar 2021</span></div>
           <ul><li>Supported backend systems and database management.</li></ul>
         </li>
       </ol>
     </section>
 
     <section class="wrap" id="projects">
-      <h2>Open source and research</h2>
-      <div class="grid">
-        <article class="card">
-          <h3><a href="https://github.com/GiorgosPapado/vr-gesture-recognition" target="_blank" rel="noopener noreferrer">VR gesture recognition<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>Real-time VR controller gestures, trained in Python, exported to ONNX, running in Unity and the browser.</p>
-          <ul class="tags"><li>Unity</li><li>WebXR</li><li>ONNX</li></ul>
+      <h2 data-reveal>Open source and research</h2>
+      <div class="grid two">
+
+        <article class="card project wide" data-reveal>
+          <figure class="visual">
+            <img src="assets/img/vr-trails.webp" width="1104" height="648" loading="lazy" decoding="async" alt="Eight views from inside VR of gestures drawn in the air and shown as white trails over a forest scene: the letters S, e and D, an infinity sign, the letter M, a right angle bracket, and the letters C and L.">
+            <figcaption class="credit">From the <a href="https://doi.org/10.1007/978-3-031-50075-6_26" target="_blank" rel="noopener noreferrer">VRGestures paper (CGI 2023)<span class="sr"> (opens in a new window)</span></a></figcaption>
+          </figure>
+          <div class="body">
+            <h3><a href="https://github.com/GiorgosPapado/vr-gesture-recognition" target="_blank" rel="noopener noreferrer">VR gesture recognition<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
+            <p>Real-time VR controller gestures, trained in Python, exported to ONNX, running in Unity and the browser.</p>
+            <ul class="tags"><li>Unity</li><li>WebXR</li><li>ONNX</li></ul>
+          </div>
         </article>
-        <article class="card">
-          <h3>Spatial COCO dataset</h3>
-          <p>A spatially annotated COCO extension with metrics and benchmarks (see <a href="#publications">paper</a>); dataset release pending.</p>
-          <ul class="tags"><li>Datasets</li><li>Transformers</li></ul>
+
+        <article class="card project wide stacked" data-reveal>
+          <div class="tiles">
+            <figure class="tile">
+              <img src="assets/img/sadamb-fig4-1.webp" width="397" height="397" loading="lazy" decoding="async" alt="Photo of a table scene seen from above: a wine bottle and a glass of red wine at the top, and a slice of pizza on a white plate at the bottom.">
+              <figcaption>Image</figcaption>
+            </figure>
+            <figure class="tile">
+              <img src="assets/img/sadamb-fig4-2.webp" width="397" height="397" loading="lazy" decoding="async" alt="Colour-coded depth image of the same scene.">
+              <figcaption>Depth</figcaption>
+            </figure>
+            <figure class="tile">
+              <img src="assets/img/sadamb-fig4-3.webp" width="397" height="397" loading="lazy" decoding="async" alt="Class mask for the bottle: a bright shape near the top on a dark background.">
+              <figcaption>Mask: bottle</figcaption>
+            </figure>
+            <figure class="tile">
+              <img src="assets/img/sadamb-fig4-4.webp" width="397" height="397" loading="lazy" decoding="async" alt="Class mask for the pizza: a bright shape along the bottom on a dark background.">
+              <figcaption>Mask: pizza</figcaption>
+            </figure>
+          </div>
+          <p class="credit">Detail of Figure 4 (cropped) from the <a href="https://www.mdpi.com/2073-431X/14/10/413" target="_blank" rel="noopener noreferrer">paper<span class="sr"> (opens in a new window)</span></a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr"> (opens in a new window)</span></a>.</p>
+          <div class="body">
+            <h3>Spatial COCO dataset</h3>
+            <p>A spatially annotated COCO extension with metrics and benchmarks (see <a href="#publications">paper</a>); dataset release pending.</p>
+            <ul class="tags"><li>Datasets</li><li>Transformers</li></ul>
+          </div>
         </article>
-        <article class="card">
+
+        <article class="card project" data-reveal>
+          <figure class="visual">
+            <!-- Illustration only. A real figure from the thesis (EMG windows or the ViT-versus-SVM results plot) could replace this SVG. -->
+            <svg viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+              <g stroke="#26324a" stroke-width="1"><path d="M50 0v200M100 0v200M150 0v200M200 0v200M250 0v200M300 0v200M350 0v200"/></g>
+              <g class="patches">
+                <rect class="patch anim" style="--i:0" x="0" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:1" x="50" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:2" x="100" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:3" x="150" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:4" x="200" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:5" x="250" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:6" x="300" y="0" width="50" height="200"/>
+                <rect class="patch anim" style="--i:7" x="350" y="0" width="50" height="200"/>
+              </g>
+              <g fill="none" stroke-width="2" stroke-linejoin="round">
+                <path stroke="#5eead4" d="M0 40l12-8 12 14 12-20 12 24 12-10 12 6 12-18 12 22 12-14 12 8 12-22 12 20 12-6 12 12 12-18 12 14 12-10 12 6 12-12 12 16 12-8 12 4 12-14 12 18 12-12 12 8 12-6 12 12 12-10 12 4 12-8 4 2"/>
+                <path stroke="#fbbf6a" d="M0 90l16-4 14 18 10-26 18 30 12-14 14 6 16-24 10 28 18-20 12 10 14-26 16 22 14-12 12 16 12-10 18 8 10-14 18 18 14-10 12 6 14-12 12 8 10-4"/>
+                <path stroke="#8aa4ff" d="M0 140l10 10 12-18 14 22 10-12 14 4 12-20 16 24 12-8 10 6 14-22 18 18 10-8 12 14 14-16 12 10 12-6 16 14 14-12 12 8 10-8 16 12 12-10 10 4 12-6"/>
+                <path stroke="#c4b5fd" d="M0 180l14-6 12 10 12-14 14 12 12-6 10 8 14-12 14 10 12-8 12 6 14-10 12 8 14-6 10 4 14-8 12 8 12-6 14 6 12-6 14 6 12-4 10 2 14-4"/>
+              </g>
+            </svg>
+            <figcaption class="badge">Illustration, not real data</figcaption>
+          </figure>
           <h3><a href="https://github.com/GiorgosPapado/vit-thesis" target="_blank" rel="noopener noreferrer">MSc thesis: ViT for EMG gestures<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
           <p>Vision Transformers versus SVM baselines for gesture recognition from EMG signals.</p>
           <ul class="tags"><li>PyTorch</li><li>ViT</li></ul>
         </article>
-        <article class="card">
+
+        <article class="card project" data-reveal>
+          <figure class="visual">
+            <!-- Illustration only. A real in-game screenshot of the Tower Defence scene could replace this SVG (own capture, not asset-pack art). -->
+            <svg viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+              <path d="M-10 160H90V50H210V150H320V40H410" fill="none" stroke="#26324a" stroke-width="22" stroke-linejoin="round"/>
+              <path d="M-10 160H90V50H210V150H320V40H410" fill="none" stroke="#3a4968" stroke-width="2" stroke-dasharray="6 8"/>
+              <g fill="rgba(94,234,212,.08)" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="3 4">
+                <circle cx="150" cy="105" r="42"/><circle cx="265" cy="95" r="38"/>
+              </g>
+              <g fill="#5eead4"><rect x="142" y="97" width="16" height="16" rx="3"/><rect x="257" y="87" width="16" height="16" rx="3"/></g>
+              <g fill="#fbbf6a">
+                <circle class="enemy anim" style="--d:0s" r="6"/>
+                <circle class="enemy anim" style="--d:-2.4s" r="6"/>
+                <circle class="enemy anim" style="--d:-4.8s" r="6"/>
+              </g>
+            </svg>
+            <figcaption class="badge">Illustration, not real data</figcaption>
+          </figure>
           <h3><a href="https://github.com/GiorgosPapado/Tower-Defence" target="_blank" rel="noopener noreferrer">Tower Defence with a learned AI<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
           <p>A Unity game with a small policy network trained with evolution strategies, used as a balance-testing harness; it ties a tuned heuristic baseline.</p>
           <ul class="tags"><li>Unity</li><li>Evolution strategies</li></ul>
         </article>
+
+      </div>
+    </section>
+
+    <section class="wrap" id="demo">
+      <div class="demo-intro" data-reveal>
+        <div>
+          <h2>Try it: draw a gesture</h2>
+          <p class="note">This is a small template matcher running in your browser, written for this page. It is <strong>not</strong> the VR model. For the real work, see the <a href="https://github.com/GiorgosPapado/vr-gesture-recognition" target="_blank" rel="noopener noreferrer">VR gesture recognition repository<span class="sr"> (GitHub, opens in a new window)</span></a>.</p>
+          <p class="note" id="demo-fallback">The drawing demo needs JavaScript.</p>
+        </div>
+        <figure class="me">
+          <img src="assets/img/vr-me.webp" width="480" height="421" loading="lazy" decoding="async" alt="Georgios wearing a VR headset, hand raised to make a gesture">
+          <figcaption class="credit">From the <a href="https://doi.org/10.1007/978-3-031-50075-6_26" target="_blank" rel="noopener noreferrer">VRGestures paper (CGI 2023)<span class="sr"> (opens in a new window)</span></a></figcaption>
+        </figure>
+      </div>
+      <div class="demo" id="demo-app" hidden data-reveal>
+        <div class="pad">
+          <canvas id="pad" role="img" aria-describedby="pad-hint" aria-label="Drawing area for one stroke with a mouse, finger or pen. Keyboard users can replay example gestures with the buttons next to it."></canvas>
+          <p class="hint" id="pad-hint">Draw a circle, triangle, square, tick or zigzag in one stroke.</p>
+        </div>
+        <div class="panel">
+          <p class="result" id="result" role="status" aria-live="polite">Draw a shape to see the best match.</p>
+          <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+          <div class="actions">
+            <button type="button" id="clear" class="btn">Clear</button>
+          </div>
+          <p class="sub" id="examples-label">Or replay an example:</p>
+          <div class="actions" id="examples" role="group" aria-labelledby="examples-label"></div>
+        </div>
       </div>
     </section>
 
     <section class="wrap" id="publications">
-      <h2>Publications</h2>
+      <h2 data-reveal>Publications</h2>
       <ul class="pubs">
-        <li>
-          <a class="ext" href="https://www.mdpi.com/2073-431X/14/10/413" target="_blank" rel="noopener noreferrer"><strong>SADAMB: Advancing Spatially-Aware Vision-Language Modeling Through Datasets, Metrics, and Benchmarks<span class="sr"> (opens in a new window)</span></strong></a>
+        <li data-reveal>
+          <a href="https://www.mdpi.com/2073-431X/14/10/413" target="_blank" rel="noopener noreferrer"><strong>SADAMB: Advancing Spatially-Aware Vision-Language Modeling Through Datasets, Metrics, and Benchmarks<span class="sr"> (opens in a new window)</span></strong></a>
           <span class="meta">G. Papadopoulos, P. Drakoulis, A. Ntovas, A. Doumanoglou, D. Zarpalas &middot; <em>Computers</em> 14(10), 2025</span>
         </li>
-        <li>
-          <a class="ext" href="https://doi.org/10.1007/978-3-031-50075-6_26" target="_blank" rel="noopener noreferrer"><strong>VRGestures: Controller and Hand Gesture Datasets for Virtual Reality<span class="sr"> (opens in a new window)</span></strong></a>
+        <li data-reveal>
+          <a href="https://doi.org/10.1007/978-3-031-50075-6_26" target="_blank" rel="noopener noreferrer"><strong>VRGestures: Controller and Hand Gesture Datasets for Virtual Reality<span class="sr"> (opens in a new window)</span></strong></a>
           <span class="meta">G. Papadopoulos, A. Doumanoglou, D. Zarpalas &middot; Computer Graphics International (CGI), 2023</span>
         </li>
       </ul>
     </section>
 
     <section class="wrap" id="education">
-      <h2>Education</h2>
+      <h2 data-reveal>Education</h2>
       <div class="edu">
-        <article>
+        <article data-reveal>
           <h3>MSc, Digital Media &amp; Computational Intelligence</h3>
           <p>Aristotle University of Thessaloniki, 2024</p>
           <p>Thesis: Vision Transformer for Gesture Recognition from EMG Signals</p>
         </article>
-        <article>
+        <article data-reveal>
           <h3>BSc, Applied Informatics</h3>
           <p>University of Macedonia, 2020</p>
           <p>Thesis: NLP Approaches in Information Systems</p>
         </article>
       </div>
-      <h3 class="sub">Languages</h3>
-      <ul class="chips"><li>Greek (native)</li><li>English (professional)</li><li>German (fluent)</li><li>Serbian (basic)</li></ul>
+      <h3 class="sub" data-reveal>Languages</h3>
+      <ul class="chips" data-reveal><li>Greek (native)</li><li>English (professional)</li><li>German (fluent)</li><li>Serbian (basic)</li></ul>
     </section>
 
     <section class="wrap" id="contact">
-      <h2>Contact</h2>
-      <p>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub.</p>
-      <p class="cta"><a class="btn primary ext" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr"> (opens in a new window)</span></a>
-        <a class="btn ext" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a></p>
+      <h2 data-reveal>Contact</h2>
+      <p data-reveal>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub.</p>
+      <p class="cta" data-reveal><a class="btn primary" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr"> (opens in a new window)</span></a>
+        <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a></p>
     </section>
   </main>
+
+  <button type="button" id="motion-toggle" class="pause" aria-pressed="false" hidden>Pause animation</button>
 
   <footer class="wrap foot">
     <p>&copy; 2026 Georgios Papadopoulos</p>
