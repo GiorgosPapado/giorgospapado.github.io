@@ -4,7 +4,7 @@
 // Web3Forms access keys are public by design (they only allow sending to the
 // owner's inbox and can be limited to this domain). Get one for free at
 // https://web3forms.com and paste it between the quotes.
-export const ACCESS_KEY = "e17f4a50-71c0-44e3-9616-6621fb5f6599";
+export const ACCESS_KEY = "6da68ebd-9e63-4c1f-8d68-0a3927144472";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 const SUBJECT = "Message from gpapadopoulos.dev";
@@ -52,7 +52,7 @@ export async function sendMessage(payload, fetchImpl, timeoutMs = TIMEOUT_MS) {
 }
 
 // DOM wiring. Status text is always set with textContent, never as HTML.
-export function setupContactForm(form, accessKey = ACCESS_KEY, fetchImpl = (...args) => fetch(...args)) {
+export function setupContactForm(form, { accessKey = ACCESS_KEY, fetchImpl = (...args) => fetch(...args), onSent = () => {} } = {}) {
   if (!form || !accessKey) return; // no key yet: the form stays hidden
   const status = form.querySelector("[role=status]");
   const button = form.querySelector("button[type=submit]");
@@ -86,6 +86,7 @@ export function setupContactForm(form, accessKey = ACCESS_KEY, fetchImpl = (...a
     if (result.ok) {
       form.reset();
       status.textContent = "Thank you, your message was sent.";
+      if (!result.skipped) onSent();
     } else {
       status.textContent = "Your message could not be sent. Your text is still here; please try again or message me on LinkedIn.";
     }

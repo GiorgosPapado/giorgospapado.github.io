@@ -1,6 +1,6 @@
 # giorgospapado.github.io
 
-Personal site of Georgios Papadopoulos: one static page in plain HTML, CSS and vanilla JavaScript. No framework, no build step and no third-party requests until someone submits the contact form. Live at https://gpapadopoulos.dev.
+Personal site of Georgios Papadopoulos: one static page in plain HTML, CSS and vanilla JavaScript. No framework and no build step. The only third-party requests are visitor counts (Umami) and the contact form when someone submits it (Web3Forms). Live at https://gpapadopoulos.dev.
 
 ## Run locally
 
@@ -12,9 +12,13 @@ Open http://127.0.0.1:8000/. The scripts are ES modules, so they need a server; 
 
 ## Contact form and CV
 
-The Contact section has a form sent through [Web3Forms](https://web3forms.com). Put the access key in `ACCESS_KEY` at the top of `assets/js/contact.js` (keys are public by design; get one for free on the Web3Forms site). While it is empty the form stays hidden and only the LinkedIn and GitHub buttons show. The page makes no third-party request until someone submits the form.
+The Contact section has a form sent through [Web3Forms](https://web3forms.com). Put the access key in `ACCESS_KEY` at the top of `assets/js/contact.js` (keys are public by design; get one for free on the Web3Forms site). While it is empty the form stays hidden and only the LinkedIn and GitHub buttons show. Nothing goes to Web3Forms until someone submits the form.
 
 The "Download CV (PDF)" buttons link to `assets/Georgios_Papadopoulos_CV.pdf`; replace that file to update the CV.
+
+## Visitor counts
+
+[Umami](https://umami.is) counts visits without cookies, only on `gpapadopoulos.dev` and not when the browser sends Do Not Track. `assets/js/stats.js` adds three events: `gesture-drawn` (the recogniser's answer, never the stroke), `cv-download` and `message-sent`. If you change what is counted, update the privacy note in the footer of `index.html`.
 
 ## Tests
 
@@ -31,7 +35,7 @@ It is a small template matcher in the style of the $1 recogniser, written for th
 - `index.html`, `404.html`, `robots.txt`, `sitemap.xml`
 - `CNAME`: the custom domain for GitHub Pages; do not delete it
 - `assets/css/`: base, sections, demo
-- `assets/js/`: `main.js` (entry), `contact.js` (form), `hero-canvas.js`, `page.js`, `motion.js` (reduced motion and the pause button), `demo.js`, `recognizer.js`
+- `assets/js/`: `main.js` (entry), `contact.js` (form), `stats.js` (visitor counts), `hero-canvas.js`, `page.js`, `motion.js` (reduced motion and the pause button), `demo.js`, `recognizer.js`
 - `assets/img/`, `assets/fonts/`
 
 ## Credits

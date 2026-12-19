@@ -1,6 +1,7 @@
 // "Draw a gesture" demo UI. The recogniser itself lives in recognizer.js.
 import { prefersReducedMotion } from "./motion.js";
 import { GESTURES, NAMES, describe, exampleBox, exampleStroke, recognize, resample } from "./recognizer.js";
+import { drawingEvent } from "./stats.js";
 
 const MAX_POINTS = 2000;
 const MAX_DPR = 2;
@@ -55,7 +56,7 @@ function tileIcon(name) {
   return svg;
 }
 
-export function setupDemo(root) {
+export function setupDemo(root, track = () => {}) {
   const canvas = root.querySelector("#pad");
   const result = root.querySelector("#result");
   const meter = root.querySelector("#meter-fill");
@@ -189,7 +190,10 @@ export function setupDemo(root) {
   canvas.addEventListener("pointerup", (e) => {
     if (e.pointerId !== pointerId) return;
     pointerId = null;
-    show(recognize(stroke));
+    const answer = recognize(stroke);
+    show(answer);
+    const event = drawingEvent(answer);
+    if (event) track("gesture-drawn", event);
   });
   canvas.addEventListener("pointercancel", (e) => {
     if (e.pointerId === pointerId) clear();
