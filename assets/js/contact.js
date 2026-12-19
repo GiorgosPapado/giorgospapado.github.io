@@ -52,7 +52,7 @@ export async function sendMessage(payload, fetchImpl, timeoutMs = TIMEOUT_MS) {
 }
 
 // DOM wiring. Status text is always set with textContent, never as HTML.
-export function setupContactForm(form, accessKey = ACCESS_KEY, fetchImpl = (...args) => fetch(...args)) {
+export function setupContactForm(form, { accessKey = ACCESS_KEY, fetchImpl = (...args) => fetch(...args), onSent = () => {} } = {}) {
   if (!form || !accessKey) return; // no key yet: the form stays hidden
   const status = form.querySelector("[role=status]");
   const button = form.querySelector("button[type=submit]");
@@ -86,6 +86,7 @@ export function setupContactForm(form, accessKey = ACCESS_KEY, fetchImpl = (...a
     if (result.ok) {
       form.reset();
       status.textContent = "Thank you, your message was sent.";
+      if (!result.skipped) onSent();
     } else {
       status.textContent = "Your message could not be sent. Your text is still here; please try again or message me on LinkedIn.";
     }
