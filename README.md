@@ -12,7 +12,7 @@ Open http://127.0.0.1:8000/. The scripts are ES modules, so they need a server; 
 
 ## Tests
 
-The shape recogniser behind the "Draw a gesture" demo is tested with Node's built-in runner:
+The matcher behind the "Draw a gesture" demo (the ten gestures of the VRGestures paper: C, e, S, L, D, V, M, O, > and infinity) is tested with Node's built-in runner:
 
 ```
 node --test tests/
@@ -32,7 +32,7 @@ It is a small template matcher in the style of the $1 recogniser, written for th
 - `assets/img/vr-trails.webp` and `assets/img/vr-me.webp`: from the [VRGestures paper](https://doi.org/10.1007/978-3-031-50075-6_26) (CGI 2023).
 - `assets/img/sadamb-fig4-*.webp`: cropped from Figure 4 of the [SADAMB paper](https://www.mdpi.com/2073-431X/14/10/413), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Fonts: Manrope and JetBrains Mono, SIL Open Font License 1.1 (licence files in `assets/fonts/`).
-- Drawings marked "Illustration, not real data" on the page are original.
+- `assets/img/tower-defence.mp4` and its poster: own capture of the [Tower Defence](https://github.com/GiorgosPapado/Tower-Defence) game, played by its trained policy.
 
 ## License
 

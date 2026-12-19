@@ -1,5 +1,5 @@
 // Stroke generators shared by the tests and the accuracy report.
-import { exampleStroke } from "../assets/js/recognizer.js";
+import { exampleStroke, resample } from "../assets/js/recognizer.js";
 
 export function rng(seed) {
   let s = seed;
@@ -27,19 +27,24 @@ export function dense(points, perSegment = 12) {
 
 const polyline = (...pts) => pts.map(([x, y]) => ({ x, y }));
 
-// Shapes that are NOT in the template set (all in a 0..1 box).
-export const NEGATIVES = {
-  diamond: polyline([0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5], [0.5, 0]),
-  V: polyline([0, 0], [0.5, 1], [1, 0]),
-  L: polyline([0, 0], [0, 1], [1, 1]),
-  S: Array.from({ length: 41 }, (_, i) => {
-    const a = (i / 40) * Math.PI * 2;
-    return { x: 0.5 + 0.5 * Math.sin(a), y: i / 40 };
-  }),
-  semicircle: Array.from({ length: 21 }, (_, i) => {
-    const a = (i / 20) * Math.PI;
-    return { x: 0.5 - 0.5 * Math.cos(a), y: 0.5 * Math.sin(a) * 2 };
-  }),
+// Look-alikes that are NOT gestures (all in a 0..1 box). The matcher must never
+// name them as one of the ten.
+export const REJECTS = {
+  U: [
+    { x: 0, y: 0 },
+    ...Array.from({ length: 21 }, (_, i) => {
+      const a = (i / 20) * Math.PI;
+      return { x: 0.5 - 0.5 * Math.cos(a), y: 0.5 + 0.5 * Math.sin(a) };
+    }),
+    { x: 1, y: 0 },
+  ],
+  N: polyline([0, 1], [0, 0], [1, 1], [1, 0]),
+  Z: polyline([0, 0], [1, 0], [0, 1], [1, 1]),
+  "<": polyline([1, 0], [0, 0.5], [1, 1]),
+  "straight line": polyline([0, 0.5], [1, 0.5]),
+  square: polyline([0, 0], [1, 0], [1, 1], [0, 1], [0, 0]),
+  triangle: polyline([0.5, 0], [1, 1], [0, 1], [0.5, 0]),
+  "vertical line": polyline([0.5, 0], [0.5, 1]),
 };
 
 /**
@@ -52,7 +57,9 @@ export function drawn(points, { size = 200, at = { x: 0, y: 0 }, wobble = 0, jit
   const rand = rng(seed);
   const wave = () => ({ f: 0.6 + rand() * 2, p: rand() * Math.PI * 2 });
   const [wx1, wx2, wy1, wy2] = [wave(), wave(), wave(), wave()];
-  const pts = dense(points);
+  // even spacing, like a stroke sampled at a steady speed: jitter on very dense
+  // points would inflate the path length and is not how a hand trace looks
+  const pts = resample(dense(points), 240);
   const rad = (rotate * Math.PI) / 180;
   return pts.map((p, i) => {
     const s = (i / (pts.length - 1)) * Math.PI * 2;
@@ -66,4 +73,5 @@ export function drawn(points, { size = 200, at = { x: 0, y: 0 }, wobble = 0, jit
   });
 }
 
+// The canonical shape of a gesture in a box of side 1, natural proportions.
 export const template = (name) => exampleStroke(name, 1);
