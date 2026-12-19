@@ -13,7 +13,7 @@ test("payload carries key, subject, sender and trimmed fields", () => {
   const p = buildPayload(form, "KEY");
   assert.deepEqual(p, {
     access_key: "KEY",
-    subject: "Message from giorgospapado.github.io",
+    subject: "Message from gpapadopoulos.dev",
     from_name: "Ada",
     name: "Ada",
     email: "sender-field",
