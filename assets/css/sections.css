@@ -47,8 +47,7 @@ details p { margin-top: 10px; }
 .project > h3 { margin-top: 8px; }
 .visual { position: relative; margin: 0; background: #0d1422; border-bottom: 1px solid var(--line); overflow: hidden; }
 .visual svg { width: 100%; height: auto; }
-.badge { position: absolute; left: 12px; bottom: 10px; padding: 2px 9px; border-radius: 999px; background: rgba(10, 14, 23, .85); border: 1px solid var(--line); color: var(--fg-2); font: 500 .72rem var(--mono); }
-.visual img { width: 100%; height: auto; }
+.visual img, .visual video { display: block; width: 100%; height: auto; }
 .credit { margin: 0; padding: 8px 14px; color: var(--fg-2); font: 500 .74rem/1.4 var(--mono); }
 .credit a { color: var(--fg-2); }
 .credit a:hover { color: var(--accent); }
@@ -66,17 +65,6 @@ details p { margin-top: 10px; }
 .tile figcaption { padding-top: 8px; text-align: center; color: var(--fg-2); font: 500 .8rem var(--mono); }
 .stacked .credit { padding: 12px 0 0; }
 
-/* SVG animations (paused unless the card is on screen) */
-.anim { animation-play-state: paused; }
-.in-view .anim { animation-play-state: running; }
-.trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 5s ease-in-out infinite; }
-@keyframes draw { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
-.marker { animation: blink 5s ease-in-out infinite; }
-@keyframes blink { 0%, 55% { opacity: 0; } 65%, 100% { opacity: 1; } }
-.patch { fill: var(--accent); opacity: 0; animation: patch 4s ease-in-out infinite; animation-delay: calc(var(--i) * .4s); }
-@keyframes patch { 0%, 25%, 100% { opacity: 0; } 10% { opacity: .16; } }
-.enemy { offset-path: path("M-10 160H90V50H210V150H320V40H410"); offset-rotate: 0deg; animation: march 7.2s linear infinite; animation-delay: var(--d); }
-@keyframes march { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
 /* Experience timeline */
 .jobs { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 2px solid var(--line); display: grid; gap: 36px; }

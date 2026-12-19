@@ -1,6 +1,6 @@
 // Small page behaviours: scroll reveal, nav highlight, card glow.
 // Each one leaves the page fully readable if it does not run.
-import { onMotionChange, prefersReducedMotion } from "./motion.js";
+import { motionAllowed, onMotionChange, prefersReducedMotion } from "./motion.js";
 
 // Elements already on screen are left alone; the ones below the fold fade in
 // once. "in-view" is toggled continuously so animations only run on screen.
@@ -23,6 +23,23 @@ export function setupReveal(items) {
   onMotionChange(() => {
     if (prefersReducedMotion()) items.forEach((el) => el.classList.remove("will-reveal"));
   });
+}
+
+// Looping clips play only on screen and only while motion is allowed; otherwise
+// the poster or the current frame stays.
+export function setupClips(videos) {
+  for (const video of videos) {
+    let visible = false;
+    const sync = () => {
+      if (visible && motionAllowed()) video.play().catch(() => {}); // blocked or interrupted: the still stays
+      else video.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(video);
+    onMotionChange(sync);
+  }
 }
 
 export function setupNav(nav, sections) {
