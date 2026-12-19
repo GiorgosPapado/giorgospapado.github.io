@@ -239,6 +239,21 @@
 
         <article class="card project" data-reveal>
           <figure class="visual">
+            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of mean latency prediction error over 150 sub-networks: the predictor 3.9%, linear in MACs 15.1%, linear in parameters 17.1%." font-size="12">
+              <text x="16" y="34" fill="#eef2f9" font-weight="700">Latency prediction error, lower is better</text>
+              <text x="16" y="72" fill="#b4c0d4">Ridge, log-latency</text><path fill="#5eead4" d="M128 62h38a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="177" y="72" fill="#eef2f9">3.9%</text>
+              <text x="16" y="104" fill="#b4c0d4">Linear in MACs</text><path fill="#7486a6" d="M128 94h158a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="297" y="104" fill="#eef2f9">15.1%</text>
+              <text x="16" y="136" fill="#b4c0d4">Linear in params</text><path fill="#7486a6" d="M128 126h180a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="319" y="136" fill="#eef2f9">17.1%</text>
+            </svg>
+            <figcaption class="credit">5-fold CV over 150 sub-networks, CPU latency on one laptop</figcaption>
+          </figure>
+          <h3><a href="https://github.com/GiorgosPapado/efficient-inference" target="_blank" rel="noopener noreferrer">Latency-aware subnet search<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
+          <p>A Once-for-All style transformer supernet for muscle-signal (sEMG) gesture recognition, with measured CPU latency, a latency predictor and an evolutionary search. Single seed.</p>
+          <ul class="tags"><li>PyTorch</li><li>ONNX Runtime</li></ul>
+        </article>
+
+        <article class="card project" data-reveal>
+          <figure class="visual">
             <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of gesture recognition accuracy. 5 gestures: SVM 62.2%, ViT from scratch 75.8%, pre-trained ViT 83.2%. 10 gestures: SVM 46.7%, ViT from scratch 60.4%, pre-trained ViT 69.0%." font-size="12">
               <text x="16" y="20" fill="#eef2f9" font-weight="700">5 gestures</text>
               <text x="16" y="38" fill="#b4c0d4">SVM</text><path fill="#7486a6" d="M124 28h132.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="267.9" y="38" fill="#eef2f9">62.2%</text>
