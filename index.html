@@ -207,6 +207,23 @@
 
         <article class="card project" data-reveal>
           <figure class="visual">
+            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of yes or no accuracy by relation on test: above 0.96, below 0.99, in front 0.95, behind 0.89, left 0.47, right 0.50." font-size="12">
+              <text x="16" y="24" fill="#b4c0d4">above</text><path fill="#5eead4" d="M100 14h197.6a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="310.6" y="24" fill="#eef2f9">0.96</text>
+              <text x="16" y="50" fill="#b4c0d4">below</text><path fill="#5eead4" d="M100 40h203.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="316.9" y="50" fill="#eef2f9">0.99</text>
+              <text x="16" y="76" fill="#b4c0d4">in front</text><path fill="#5eead4" d="M100 66h195.5a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="308.5" y="76" fill="#eef2f9">0.95</text>
+              <text x="16" y="102" fill="#b4c0d4">behind</text><path fill="#5eead4" d="M100 92h182.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="295.9" y="102" fill="#eef2f9">0.89</text>
+              <text x="16" y="128" fill="#b4c0d4">left</text><path fill="#7486a6" d="M100 118h94.7a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="207.7" y="128" fill="#eef2f9">0.47</text>
+              <text x="16" y="154" fill="#b4c0d4">right</text><path fill="#7486a6" d="M100 144h101.0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="214.0" y="154" fill="#eef2f9">0.50</text>
+            </svg>
+            <figcaption class="credit">Test yes/no accuracy by relation, against rule-generated labels</figcaption>
+          </figure>
+          <h3><a href="https://github.com/GiorgosPapado/spatial-vqa-public" target="_blank" rel="noopener noreferrer">Spatial visual question answering<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
+          <p>An independent extension of the SADAMB pipeline: BLIP trained on rule-generated spatial labels. The model is at chance on left/right, so rules answer those questions.</p>
+          <ul class="tags"><li>PyTorch</li><li>BLIP</li></ul>
+        </article>
+
+        <article class="card project" data-reveal>
+          <figure class="visual">
             <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of spatial captioning on the test set, relation F1 against rule-based labels: class-pair baseline 0.282, the model 0.125." font-size="12">
               <text x="16" y="34" fill="#eef2f9" font-weight="700">Spatial relations in captions, test set</text>
               <text x="16" y="72" fill="#b4c0d4">Class-pair baseline</text><path fill="#7486a6" d="M128 62h184a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="323" y="72" fill="#eef2f9">0.282</text>
