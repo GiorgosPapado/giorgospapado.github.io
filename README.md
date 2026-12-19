@@ -1,6 +1,6 @@
 # giorgospapado.github.io
 
-Personal site of Georgios Papadopoulos: one static page in plain HTML, CSS and vanilla JavaScript. No framework, no build step and no third-party requests until someone submits the contact form. Live at https://giorgospapado.github.io.
+Personal site of Georgios Papadopoulos: one static page in plain HTML, CSS and vanilla JavaScript. No framework, no build step and no third-party requests until someone submits the contact form. Live at https://gpapadopoulos.dev.
 
 ## Run locally
 
@@ -28,7 +28,8 @@ It is a small template matcher in the style of the $1 recogniser, written for th
 
 ## Layout
 
-- `index.html`, `404.html`
+- `index.html`, `404.html`, `robots.txt`, `sitemap.xml`
+- `CNAME`: the custom domain for GitHub Pages; do not delete it
 - `assets/css/`: base, sections, demo
 - `assets/js/`: `main.js` (entry), `contact.js` (form), `hero-canvas.js`, `page.js`, `motion.js` (reduced motion and the pause button), `demo.js`, `recognizer.js`
 - `assets/img/`, `assets/fonts/`

@@ -7,7 +7,7 @@
 export const ACCESS_KEY = "e17f4a50-71c0-44e3-9616-6621fb5f6599";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
-const SUBJECT = "Message from giorgospapado.github.io";
+const SUBJECT = "Message from gpapadopoulos.dev";
 const TIMEOUT_MS = 15000;
 
 // Pure: the JSON body Web3Forms expects. `botcheck` is the honeypot checkbox.
