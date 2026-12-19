@@ -4,7 +4,7 @@
 // Web3Forms access keys are public by design (they only allow sending to the
 // owner's inbox and can be limited to this domain). Get one for free at
 // https://web3forms.com and paste it between the quotes.
-export const ACCESS_KEY = "";
+export const ACCESS_KEY = "e17f4a50-71c0-44e3-9616-6621fb5f6599";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 const SUBJECT = "Message from giorgospapado.github.io";
