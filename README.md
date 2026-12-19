@@ -18,7 +18,7 @@ The "Download CV (PDF)" buttons link to `assets/Georgios_Papadopoulos_CV.pdf`; r
 
 ## Visitor counts
 
-[Umami](https://umami.is) counts visits without cookies, only on `gpapadopoulos.dev` and not when the browser sends Do Not Track. `assets/js/stats.js` adds three events: `gesture-drawn` (the recogniser's answer, never the stroke), `cv-download` and `message-sent`. If you change what is counted, update the privacy note in the footer of `index.html`.
+[Umami](https://umami.is) counts visits without cookies, only on `gpapadopoulos.dev` and not when the browser sends Do Not Track. `assets/js/stats.js` adds three events: `gesture-drawn` (the recogniser's answer, never the stroke), `cv-download` and `message-sent`.
 
 ## Tests
 

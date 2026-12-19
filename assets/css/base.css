@@ -105,7 +105,7 @@ section.wrap { padding-top: 88px; padding-bottom: 8px; }
 .hero .cta { animation-delay: .42s; }
 @keyframes rise { from { opacity: 0; transform: translateY(.6em); } }
 
-.foot { padding-top: 64px; padding-bottom: 40px; color: var(--fg-2); font-size: .9rem; }
+main { padding-bottom: 96px; }
 
 /* Scroll reveal: only elements below the fold are hidden, and only by JS */
 .will-reveal { opacity: 0; translate: 0 24px; }

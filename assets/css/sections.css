@@ -114,5 +114,4 @@ details p { margin-top: 10px; }
 .contact-form button { justify-self: start; margin-top: 8px; }
 .contact-form button:disabled { opacity: .6; cursor: progress; transform: none; }
 .contact-form .form-status { margin: 0; min-height: 1.65em; color: var(--warm); }
-.contact-form .note { margin: 0; font-size: .88rem; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
