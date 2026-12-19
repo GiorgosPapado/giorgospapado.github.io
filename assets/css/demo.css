@@ -13,6 +13,16 @@
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions .btn { padding: 8px 14px; font-size: .88rem; }
 .panel .sub { margin: 0; }
+.result .name-near { font-family: var(--mono); }
+
+#examples { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tile { aspect-ratio: 1; padding: 6px; border: 1.5px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .03); cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
+.tile:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(94, 234, 212, .08); }
+.tile svg { display: block; width: 100%; height: 100%; }
+.tile-stroke { fill: none; stroke: var(--fg-2); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.tile-arrow { fill: var(--warm); }
+.tile-start { fill: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
 
 @media (max-width: 760px) {
   .demo { grid-template-columns: 1fr; }
