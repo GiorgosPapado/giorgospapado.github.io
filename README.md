@@ -1,6 +1,6 @@
 # giorgospapado.github.io
 
-Personal site of Georgios Papadopoulos: one static page in plain HTML, CSS and vanilla JavaScript. No framework, no build step and no third-party requests at runtime. Live at https://giorgospapado.github.io.
+Personal site of Georgios Papadopoulos: one static page in plain HTML, CSS and vanilla JavaScript. No framework, no build step and no third-party requests until someone submits the contact form. Live at https://giorgospapado.github.io.
 
 ## Run locally
 
@@ -10,9 +10,15 @@ python -m http.server 8000
 
 Open http://127.0.0.1:8000/. The scripts are ES modules, so they need a server; without JavaScript all content is still visible.
 
+## Contact form and CV
+
+The Contact section has a form sent through [Web3Forms](https://web3forms.com). Put the access key in `ACCESS_KEY` at the top of `assets/js/contact.js` (keys are public by design; get one for free on the Web3Forms site). While it is empty the form stays hidden and only the LinkedIn and GitHub buttons show. The page makes no third-party request until someone submits the form.
+
+The "Download CV (PDF)" buttons link to `assets/Georgios_Papadopoulos_CV.pdf`; replace that file to update the CV.
+
 ## Tests
 
-The matcher behind the "Draw a gesture" demo (the ten gestures of the VRGestures paper: C, e, S, L, D, V, M, O, > and infinity) is tested with Node's built-in runner:
+The contact form's payload and sending logic (`tests/contact.test.js`, no real network) and the matcher behind the "Draw a gesture" demo (the ten gestures of the VRGestures paper: C, e, S, L, D, V, M, O, > and infinity) are tested with Node's built-in runner:
 
 ```
 node --test tests/
@@ -24,7 +30,7 @@ It is a small template matcher in the style of the $1 recogniser, written for th
 
 - `index.html`, `404.html`
 - `assets/css/`: base, sections, demo
-- `assets/js/`: `main.js` (entry), `hero-canvas.js`, `page.js`, `motion.js` (reduced motion and the pause button), `demo.js`, `recognizer.js`
+- `assets/js/`: `main.js` (entry), `contact.js` (form), `hero-canvas.js`, `page.js`, `motion.js` (reduced motion and the pause button), `demo.js`, `recognizer.js`
 - `assets/img/`, `assets/fonts/`
 
 ## Credits

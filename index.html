@@ -7,7 +7,12 @@
   <meta property="og:title" content="Georgios Papadopoulos - Senior AI Engineer">
   <meta property="og:description" content="Georgios Papadopoulos, Senior AI Engineer in Thessaloniki: production-grade generative AI, computer vision and ML systems.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://giorgospapado.github.io/">
+  <meta property="og:image" content="https://giorgospapado.github.io/assets/img/share-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Georgios Papadopoulos, Senior AI Engineer, Thessaloniki. Satellite image layers flowing into a neural network.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f2a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%238fb0ff'%3EGP%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Georgios Papadopoulos","jobTitle":"Senior AI Engineer","sameAs":["https://www.linkedin.com/in/george-papadopoulos-a3419123a/","https://github.com/GiorgosPapado"]}
@@ -51,6 +56,7 @@
           <p class="lead">I build and ship LLM and RAG applications, computer vision and multimodal models, and the pipelines, services and infrastructure that keep them running.</p>
           <p class="cta">
             <a class="btn primary" href="#systems">Production systems</a>
+            <a class="btn" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a>
             <a class="btn" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new window)</span></a>
             <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
             <a class="btn" href="#publications">Publications</a>
@@ -286,14 +292,30 @@
         </article>
       </div>
       <h3 class="sub" data-reveal>Languages</h3>
-      <ul class="chips" data-reveal><li>Greek (native)</li><li>English (professional)</li><li>German (fluent)</li><li>Serbian (basic)</li></ul>
+      <ul class="chips" data-reveal><li>Greek (native)</li><li>English (professional)</li><li>German (professional working, B2)</li><li>Serbian (basic)</li></ul>
     </section>
 
     <section class="wrap" id="contact">
       <h2 data-reveal>Contact</h2>
-      <p data-reveal>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub.</p>
+      <p data-reveal>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub, and download my CV.</p>
       <p class="cta" data-reveal><a class="btn primary" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr"> (opens in a new window)</span></a>
-        <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a></p>
+        <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
+        <a class="btn" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a></p>
+      <!-- Hidden until assets/js/contact.js has an ACCESS_KEY; the script reveals it. -->
+      <form id="contact-form" class="contact-form" hidden data-reveal>
+        <h3 class="sub">Send me a message</h3>
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" required maxlength="4000" rows="6"></textarea>
+        <!-- Honeypot: inert and clipped, so people, keyboard and screen readers never reach it. -->
+        <div class="trap" inert aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn primary">Send message</button>
+        <p class="form-status" role="status"></p>
+        <p class="note">Your message is delivered to me by email through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms<span class="sr"> (opens in a new window)</span></a> and is used only to reply to you.</p>
+      </form>
     </section>
   </main>
 
