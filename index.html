@@ -56,6 +56,7 @@
           <p class="lead">I build and ship LLM and RAG applications, computer vision and multimodal models, and the pipelines, services and infrastructure that keep them running.</p>
           <p class="cta">
             <a class="btn primary" href="#systems">Production systems</a>
+            <a class="btn" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a>
             <a class="btn" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new window)</span></a>
             <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
             <a class="btn" href="#publications">Publications</a>
@@ -296,9 +297,25 @@
 
     <section class="wrap" id="contact">
       <h2 data-reveal>Contact</h2>
-      <p data-reveal>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub.</p>
+      <p data-reveal>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub, and download my CV.</p>
       <p class="cta" data-reveal><a class="btn primary" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr"> (opens in a new window)</span></a>
-        <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a></p>
+        <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
+        <a class="btn" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a></p>
+      <!-- Hidden until assets/js/contact.js has an ACCESS_KEY; the script reveals it. -->
+      <form id="contact-form" class="contact-form" hidden data-reveal>
+        <h3 class="sub">Send me a message</h3>
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" required maxlength="4000" rows="6"></textarea>
+        <!-- Honeypot: inert and clipped, so people, keyboard and screen readers never reach it. -->
+        <div class="trap" inert aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn primary">Send message</button>
+        <p class="form-status" role="status"></p>
+        <p class="note">Your message is delivered to me by email through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms<span class="sr"> (opens in a new window)</span></a> and is used only to reply to you.</p>
+      </form>
     </section>
   </main>
 
