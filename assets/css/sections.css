@@ -18,6 +18,7 @@
 .card:hover::before { opacity: 1; }
 .card > * { position: relative; }
 .card p { margin: 0; color: var(--fg-2); }
+.card .tech { font: 500 .78rem/1.55 var(--mono); }
 .card .tags { margin-top: auto; padding-top: 6px; }
 
 /* Pipeline diagram: nodes light up in turn while the card is on screen */
@@ -45,6 +46,7 @@ details p { margin-top: 10px; }
 .project > h3, .project > p, .project > .tags { margin-left: 24px; margin-right: 24px; }
 .project > .tags { margin-bottom: 24px; }
 .project > h3 { margin-top: 8px; }
+.project > h3:first-child { margin-top: 24px; }
 .visual { position: relative; margin: 0; background: #0d1422; border-bottom: 1px solid var(--line); overflow: hidden; }
 .visual svg { width: 100%; height: auto; }
 .visual img, .visual video { display: block; width: 100%; height: auto; }
@@ -80,6 +82,7 @@ details p { margin-top: 10px; }
 .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .pubs li { padding: 20px 24px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; background: var(--bg-2); transition: transform .2s, border-color .2s; }
 .pubs li:hover { transform: translateX(4px); border-color: var(--warm); }
+#publications .more { margin-top: 1.2rem; }
 .pubs .meta { display: block; margin-top: 6px; color: var(--fg-2); font-size: .92rem; }
 .edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .edu article { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); }

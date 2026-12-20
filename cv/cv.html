@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Georgios Papadopoulos - CV</title>
+<!-- Source of assets/Georgios_Papadopoulos_CV.pdf; see README for the print command. -->
+<style>
+@font-face { font-family: Manrope; src: url("../assets/fonts/manrope-var.woff2") format("woff2"); font-weight: 200 800; }
+@page { size: A4; margin: 14mm 16mm; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 178mm; font: 9.6pt/1.45 Manrope, Arial, sans-serif; color: #1b2230; }
+h1 { margin: 0; font-size: 21pt; line-height: 1.15; }
+.role { margin: 1mm 0 .5mm; font-weight: 700; color: #0f766e; font-size: 11pt; }
+.contact { margin: 0; }
+a { color: #0f766e; text-decoration: none; }
+h2 { margin: 4.6mm 0 1.8mm; padding-bottom: .8mm; border-bottom: .3mm solid #99c9c3; color: #0f766e; font-size: 11.5pt; break-after: avoid; }
+h3 { margin: 0; font-size: 10pt; }
+.job { display: flex; justify-content: space-between; gap: 6mm; margin-top: 2.6mm; break-after: avoid; }
+.job span { white-space: nowrap; color: #4a5568; }
+p { margin: 0 0 1mm; }
+ul { margin: 1mm 0 0; padding-left: 4.5mm; }
+li { margin-bottom: .9mm; break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>Georgios Papadopoulos</h1>
+<p class="role">Senior AI Engineer · LLM/RAG, Satellite ML, Computer Vision</p>
+<p class="contact">Thessaloniki, Greece | Contact form: <a href="https://gpapadopoulos.dev/#contact">gpapadopoulos.dev/#contact</a> | <a href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/">LinkedIn</a> | <a href="https://github.com/GiorgosPapado">github.com/GiorgosPapado</a></p>
+
+<h2>Profile</h2>
+<p>I take AI systems from first idea to production. I lead AI code development for agriculture: RAG chatbots in Greek and English, crop maps from satellite data, and computer vision for the field and the warehouse. Before that, 3.5 years of research engineering on vision-language models and VR gesture recognition, with two first-author papers. I have led teams of 3 and 4 in EU projects and written more than 20 proposals.</p>
+
+<h2>Experience</h2>
+<div class="job"><h3>Senior AI Engineer, AgroApps</h3><span>Jul 2025 – Present</span></div>
+<ul>
+<li>Built and run two production RAG chatbots, one in Greek and English and one in Greek, with hierarchical retrieval, reranking and an automatic grounding check. One answers farmers' parcel-specific questions through a tool-calling agent connected to the farm-management platform.</li>
+<li>Created the RAG library both chatbots share, so retrieval and grounding improvements reach both at once.</li>
+<li>Developed crop-type classification covering the whole Greek territory from satellite time series, with novelty and outlier detection for unknown crop patterns.</li>
+<li>Developed retrieval of crop leaf area and chlorophyll from Sentinel-2 and PlanetScope imagery, trained on radiative-transfer simulations, with the production pipeline from satellite download to per-parcel maps.</li>
+<li>Delivered computer vision services: insect detection on traps running on edge devices, and barcode/OCR reading of pallet labels for warehouse robots.</li>
+<li>Built an LLM assistant for internal knowledge management and HR automation.</li>
+<li>Removed data leakage from a crop-yield model's evaluation (genomic, soil and climate data), so its test scores are reliable.</li>
+<li>Introduced reproducible ML practice: seeded runs with manifests, CI test suites, and review guardrails for AI-assisted coding.</li>
+<li>AI engineer in more than 10 open-call, EU and tender projects; lead EU proposals end to end as sole writer (20+ proposals in total, including 3 at CERTH).</li>
+</ul>
+<div class="job"><h3>Machine Learning Engineer, Visual Computing Lab, CERTH-ITI</h3><span>Jan 2022 – Jun 2025</span></div>
+<ul>
+<li>Project manager for INFINITY on behalf of CERTH (team of 3) and AI lead for WP3 in VOXReality (team of 4); also worked on RESCUER.</li>
+<li>Extended COCO into SADAMB, a spatial vision-language dataset of 179,170 images with 758K captions and 2.39M question-answer pairs; designed accuracy metrics and benchmarked six vision encoder / text decoder models.</li>
+<li>Created two VR gesture datasets on Meta Quest 2: controller (15 gestures, 16 subjects) and hand (11 one-handed and 2 two-handed gestures, 34 subjects).</li>
+<li>Reached 99.4% accuracy on a 10-gesture controller benchmark and 75.3% on a 5-gesture right-hand benchmark; end users tested the controller gestures in real time in INFINITY.</li>
+<li>Built image captioning and VQA models (ViT, BLIP, BERT) and served models as FastAPI services with ONNX, Docker and GitLab CI/CD.</li>
+</ul>
+<div class="job"><h3>Software Engineer, NRDC-GR</h3><span>Oct 2020 – Mar 2021</span></div>
+<ul><li>Supported backend systems and database management.</li></ul>
+
+<h2>Technical skills</h2>
+<p><b>LLMs and RAG:</b> retrieval, reranking, grounding checks, tool-calling agents, LangChain, LangGraph, Hugging Face, LLaMA, LoRA</p>
+<p><b>ML and vision:</b> PyTorch, Transformers, vision-language models, object detection, OCR, time series, ONNX, edge deployment</p>
+<p><b>Geospatial:</b> Sentinel-2, PlanetScope, GIS, satellite data pipelines</p>
+<p><b>Engineering:</b> Python, SQL, PostgreSQL, FastAPI, Docker, Git, GitLab CI/CD, CWL, AWS, Azure, HPC</p>
+
+<h2>Publications</h2>
+<ul>
+<li>G. Papadopoulos et al., <a href="https://www.mdpi.com/2073-431X/14/10/413">SADAMB: Advancing Spatially-Aware Vision-Language Modeling Through Datasets, Metrics, and Benchmarks</a>, <i>Computers</i> 14(10), 2025.</li>
+<li>G. Papadopoulos, A. Doumanoglou, D. Zarpalas, <a href="https://doi.org/10.1007/978-3-031-50075-6_26">VRGestures: Controller and Hand Gesture Datasets for Virtual Reality</a>, Computer Graphics International (CGI), 2023. Open dataset on <a href="https://doi.org/10.5281/zenodo.8027807">Zenodo</a>.</li>
+</ul>
+
+<h2>Selected side projects</h2>
+<ul>
+<li><a href="https://github.com/GiorgosPapado/efficient-inference">Latency-aware subnet search</a>: finds small transformer models for muscle-signal gesture recognition; 83–84% accuracy on 5 held-out people, under 3 ms on a laptop CPU (one training run).</li>
+<li><a href="https://github.com/GiorgosPapado/vr-gesture-recognition">VR gesture recognition</a>: GRU on hand-joint rotations; 92% test accuracy on 24 gestures, split by recording date (one scored run).</li>
+<li><a href="https://github.com/GiorgosPapado/edge-llm-greek">Offline Greek assistant on a phone</a>: small LLM plus retrieval running fully offline on Android; early work.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="job"><h3>MSc, Digital Media &amp; Computational Intelligence, Aristotle University of Thessaloniki</h3><span>2024</span></div>
+<p>Thesis: Vision Transformer for Gesture Recognition from EMG Signals</p>
+<div class="job"><h3>BSc, Applied Informatics, University of Macedonia</h3><span>2020</span></div>
+<p>Thesis: NLP Approaches in Information Systems</p>
+
+<h2>Languages</h2>
+<p>Greek (native) · English (professional) · German (professional working, B2) · Serbian (basic)</p>
+</body>
+</html>

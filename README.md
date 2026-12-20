@@ -14,7 +14,11 @@ Open http://127.0.0.1:8000/. The scripts are ES modules, so they need a server; 
 
 The Contact section has a form sent through [Web3Forms](https://web3forms.com). Put the access key in `ACCESS_KEY` at the top of `assets/js/contact.js` (keys are public by design; get one for free on the Web3Forms site). While it is empty the form stays hidden and only the LinkedIn and GitHub buttons show. Nothing goes to Web3Forms until someone submits the form.
 
-The "Download CV (PDF)" buttons link to `assets/Georgios_Papadopoulos_CV.pdf`; replace that file to update the CV.
+The "Download CV (PDF)" buttons link to `assets/Georgios_Papadopoulos_CV.pdf`; its source is `cv/cv.html`. Edit that, then print it to PDF (A4, no headers or footers), for example (the output path must be absolute):
+
+```
+chrome --headless --no-pdf-header-footer --print-to-pdf=<repo>/assets/Georgios_Papadopoulos_CV.pdf http://127.0.0.1:8000/cv/cv.html
+```
 
 ## Visitor counts
 
