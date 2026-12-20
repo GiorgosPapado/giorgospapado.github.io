@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f2a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%238fb0ff'%3EGP%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Georgios Papadopoulos","jobTitle":"Senior AI Engineer","url":"https://gpapadopoulos.dev/","sameAs":["https://www.linkedin.com/in/george-papadopoulos-a3419123a/","https://github.com/GiorgosPapado"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Georgios Papadopoulos","jobTitle":"Senior AI Engineer","url":"https://gpapadopoulos.dev/","sameAs":["https://www.linkedin.com/in/george-papadopoulos-a3419123a/","https://github.com/GiorgosPapado","https://orcid.org/0009-0006-1726-3714"]}
   </script>
   <title>Georgios Papadopoulos - Senior AI Engineer</title>
   <meta name="description" content="Georgios Papadopoulos, Senior AI Engineer in Thessaloniki: production-grade generative AI, computer vision and ML systems.">
@@ -36,7 +36,7 @@
       <a class="brand" href="#top" aria-label="Georgios Papadopoulos, top of page"><span class="monogram" aria-hidden="true">GP</span><span class="full">Georgios Papadopoulos</span></a>
       <nav aria-label="Main">
         <a href="#about">About</a>
-        <a href="#systems">Production systems</a>
+        <a href="#systems">Selected work</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Side projects</a>
         <a href="#demo">Try it</a>
@@ -58,12 +58,10 @@
           <h1><span class="accent">Production-grade AI,</span> from data pipelines to deployed systems.</h1>
           <p class="lead">I build and ship LLM and RAG applications, computer vision and multimodal models, and the pipelines, services and infrastructure that keep them running.</p>
           <p class="cta">
-            <a class="btn primary" href="#systems">Production systems</a>
-            <a class="btn" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a>
+            <a class="btn primary" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a>
+            <a class="btn" href="#contact">Contact</a>
             <a class="btn" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new window)</span></a>
             <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
-            <a class="btn" href="#publications">Publications</a>
-            <a class="btn" href="#contact">Contact</a>
           </p>
         </div>
       </div>
@@ -71,59 +69,60 @@
 
     <section class="wrap" id="about">
       <h2 data-reveal>About</h2>
-      <p data-reveal>I am a Senior AI Engineer specialising in production-grade AI systems, with strong experience in generative AI, computer vision and scalable ML pipelines. I design and deploy end-to-end solutions, from LLM-based applications and retrieval-augmented generation (RAG) to multimodal systems. I have written more than 20 proposals across EU projects, open calls and tenders, and in funded projects I have worked either as AI engineer or as project manager and proposal writer. I also develop internal LLMs and AI agents.</p>
+      <p data-reveal>I take AI systems from first idea to production. At AgroApps I lead AI code development for agriculture: chatbots grounded in documents and live farm data, crop maps from satellite images, and computer vision for the field and the warehouse.</p>
+      <p data-reveal>Before that I spent 3.5 years at CERTH-ITI on vision-language models and VR gesture recognition, leading technical work packages in EU projects. I have written more than 20 proposals for EU projects, open calls and tenders, and now also lead them end to end.</p>
       <ul class="chips" aria-label="Core skills" data-reveal>
         <li>Python</li><li>PyTorch</li><li>LLMs &amp; RAG</li><li>Computer vision</li><li>LangChain / LangGraph</li><li>Hugging Face</li><li>FastAPI</li><li>Docker</li><li>AWS / Azure</li><li>Geospatial &amp; satellite data</li>
       </ul>
     </section>
 
     <section class="wrap" id="systems">
-      <h2 data-reveal>Production systems</h2>
-      <p class="note" data-reveal>Systems I designed and delivered.</p>
+      <h2 data-reveal>Selected work</h2>
+      <p class="note" data-reveal>AI systems I have built at AgroApps.</p>
       <div class="grid two">
 
         <article class="card" data-reveal>
-          <h3>Internal knowledge assistant (LLM + RAG)</h3>
-          <ol class="flow" aria-label="Pipeline: internal knowledge assistant"><li>Documents</li><li>Embeddings</li><li>Vector DB</li><li>LLaMA</li><li>API</li></ol>
-          <p>An LLM assistant for internal knowledge management and HR automation, built on retrieval-augmented generation with embeddings and a vector database.</p>
+          <h3>RAG chatbots in Greek and English</h3>
+          <ol class="flow" aria-label="Pipeline: RAG chatbots in Greek and English"><li>Question</li><li>Retrieve</li><li>Rerank</li><li>Generate</li><li>Check</li></ol>
+          <p>Two chatbots in production, one in Greek and English and one in Greek. One answers farmers&rsquo; questions about their own parcels, using live data from the farm-management platform. The other supports internal knowledge management and HR.</p>
           <details>
             <summary>More detail</summary>
-            <p>It is integrated into backends through API services. Prompt and context-management strategies keep answers reliable and reduce hallucinations.</p>
+            <p>Hierarchical retrieval, reranking and an automatic check that answers are grounded in the sources. The farmer chatbot is a tool-calling agent. Both share one RAG library, so an improvement reaches both at once.</p>
           </details>
-          <ul class="tags"><li>LLaMA</li><li>RAG</li><li>Vector databases</li><li>Prompt engineering</li></ul>
+          <ul class="tags"><li>RAG</li><li>Tool-calling agent</li><li>Reranking</li><li>Grounding check</li></ul>
         </article>
 
         <article class="card" data-reveal>
-          <h3>Agricultural and geospatial AI from satellite imagery</h3>
-          <ol class="flow" aria-label="Pipeline: agricultural and geospatial AI"><li>Satellite imagery</li><li>Data pipelines</li><li>Models</li><li>Agri insights</li></ol>
-          <p>Production AI for agricultural and geospatial applications, built on satellite imagery and large-scale data pipelines.</p>
+          <h3>Crop maps for the whole of Greece</h3>
+          <ol class="flow" aria-label="Pipeline: Crop maps for the whole of Greece"><li>Satellite time series</li><li>Classifier</li><li>Outlier check</li><li>Crop map</li></ol>
+          <p>Crop-type classification from satellite images, covering the whole Greek territory.</p>
           <details>
             <summary>More detail</summary>
-            <p>Developed together with agronomists and Earth Observation experts.</p>
+            <p>It works on time series from Sentinel-2 and other sources. Novelty and outlier detection flags crop patterns the model does not know.</p>
           </details>
-          <ul class="tags"><li>Earth Observation</li><li>Geospatial data</li><li>Python</li></ul>
+          <ul class="tags"><li>Sentinel-2</li><li>Time series</li><li>Outlier detection</li></ul>
         </article>
 
         <article class="card" data-reveal>
-          <h3>End-to-end ML pipelines</h3>
-          <ol class="flow" aria-label="Pipeline: end-to-end ML pipelines"><li>Ingest (S3, APIs, EO)</li><li>Train</li><li>Deploy</li><li>Monitor</li></ol>
-          <p>Pipelines from data ingestion to model deployment and monitoring, combining structured, unstructured and geospatial sources.</p>
+          <h3>Crop leaf area and chlorophyll from space</h3>
+          <ol class="flow" aria-label="Pipeline: Crop leaf area and chlorophyll from space"><li>Download</li><li>Retrieval model</li><li>Parcel maps</li></ol>
+          <p>Estimates how much leaf a crop has, and how green it is, for each parcel.</p>
           <details>
             <summary>More detail</summary>
-            <p>Inference is containerised and served through REST APIs, with CWL-based workflow orchestration.</p>
+            <p>Trained on radiative-transfer simulations and applied to Sentinel-2 and PlanetScope images, with the production pipeline from satellite download to per-parcel maps.</p>
           </details>
-          <ul class="tags"><li>Docker</li><li>CWL workflows</li><li>FastAPI</li><li>AWS</li><li>Azure</li><li>HPC</li></ul>
+          <ul class="tags"><li>Sentinel-2</li><li>PlanetScope</li><li>Radiative transfer</li></ul>
         </article>
 
         <article class="card" data-reveal>
-          <h3>Gesture recognition and vision-language systems</h3>
-          <ol class="flow" aria-label="Pipeline: gesture recognition and vision-language systems"><li>Data &amp; benchmarks</li><li>Model</li><li>Runtime</li><li>Publication</li></ol>
-          <p>Datasets and benchmarks for gesture recognition and spatial vision-language tasks (published, see below).</p>
+          <h3>Computer vision for field and warehouse</h3>
+          <ol class="flow" aria-label="Pipeline: Computer vision for field and warehouse"><li>Camera</li><li>Detect / read</li><li>Result</li></ol>
+          <p>Insect detection on traps in the field, and reading of pallet labels for warehouse robots.</p>
           <details>
             <summary>More detail</summary>
-            <p>It also includes baseline models and a real-time ONNX runtime for VR.</p>
+            <p>Insect detection runs on edge devices at the trap. The label service combines barcode reading and OCR.</p>
           </details>
-          <ul class="tags"><li>PyTorch</li><li>Transformers</li><li>ONNX</li><li>Unity / WebXR</li></ul>
+          <ul class="tags"><li>Object detection</li><li>Edge devices</li><li>OCR</li></ul>
         </article>
 
       </div>
@@ -135,28 +134,27 @@
         <li data-reveal>
           <div class="jobhead"><h3>Senior AI Engineer, AgroApps</h3><span class="when">Jul 2025 &ndash; present</span></div>
           <ul>
-            <li>Designed and deployed production AI systems for agricultural and geospatial applications, using satellite imagery and large-scale data pipelines.</li>
-            <li>AI engineer in more than 7 projects (open calls, EU projects and tenders); wrote the remainder of my proposals here, more than 20 in total across both roles.</li>
-            <li>Develop internal LLMs and AI agents.</li>
-            <li>Write the deliverables, and develop the tools of the projects and work packages I take part in and integrate them into other partners&rsquo; platforms.</li>
-            <li>Built LLM-based applications (LLaMA) for internal knowledge management and HR automation, using RAG architectures and vector databases.</li>
-            <li>Developed end-to-end ML pipelines, from data ingestion (S3, APIs, Earth Observation data) to model deployment and monitoring.</li>
-            <li>Optimised model inference and deployment through containerisation (Docker) and efficient serving and CWL-based workflow orchestration.</li>
+            <li>Lead AI code development, and the ideas behind it, for agriculture.</li>
+            <li>Built and run the two RAG chatbots and the shared library behind them.</li>
+            <li>Built the crop classification, leaf area and chlorophyll, insect detection and label reading systems described above.</li>
+            <li>Found and removed data leakage in the evaluation of a crop-yield model (genomic, soil and climate data), so its test scores are reliable.</li>
+            <li>Introduced reproducible ML practice: seeded runs with manifests, automated tests, and review guardrails for AI-assisted coding.</li>
+            <li>AI engineer in more than 10 open-call, EU and tender projects; write deliverables and integrate tools into partners&rsquo; platforms.</li>
+            <li>Lead EU proposals end to end as sole writer (more than 20 proposals in total, including 3 at CERTH).</li>
           </ul>
         </li>
         <li data-reveal>
-          <div class="jobhead"><h3>AI Researcher, Visual Computing Lab, CERTH-ITI</h3><span class="when">Jan 2022 &ndash; Jun 2025</span></div>
+          <div class="jobhead"><h3>Machine Learning Engineer, Visual Computing Lab, CERTH-ITI</h3><span class="when">Jan 2022 &ndash; Jun 2025</span></div>
           <ul>
-            <li>Led the design and implementation of computer vision and multimodal ML systems for gesture recognition and vision-language tasks.</li>
             <li>Project manager for INFINITY on behalf of CERTH, leading a team of 3.</li>
-            <li>AI lead for WP3 in VOXReality, leading a team of 4.</li>
-            <li>Wrote the deliverables, and developed the tools of the projects and work packages I took part in and integrated them into other partners&rsquo; platforms.</li>
-            <li>Wrote 3 proposals at CERTH.</li>
-            <li>Developed datasets, benchmarks and models for research and applied systems.</li>
+            <li>AI lead for WP3 in VOXReality, leading a team of 4; also worked on RESCUER.</li>
+            <li>Extended COCO into SADAMB, a spatial vision-language dataset; designed its accuracy metrics and benchmarked six models.</li>
+            <li>Created two VR gesture datasets, for controllers and for hands; end users tested the controller gestures in real time in INFINITY.</li>
+            <li>Built image captioning and visual question answering models, and served models as FastAPI services with ONNX, Docker and GitLab CI/CD.</li>
           </ul>
         </li>
         <li data-reveal>
-          <div class="jobhead"><h3>Software Developer, NRDC-GR</h3><span class="when">Oct 2020 &ndash; Mar 2021</span></div>
+          <div class="jobhead"><h3>Software Engineer, NRDC-GR</h3><span class="when">Oct 2020 &ndash; Mar 2021</span></div>
           <ul><li>Supported backend systems and database management.</li></ul>
         </li>
       </ol>
@@ -173,7 +171,8 @@
           </figure>
           <div class="body">
             <h3><a href="https://github.com/GiorgosPapado/vr-gesture-recognition" target="_blank" rel="noopener noreferrer">VR gesture recognition<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-            <p>Make a gesture in virtual reality and the computer recognises it in real time. The best model tells 24 hand gestures apart with 92% accuracy.</p>
+            <p>Make a gesture in virtual reality and the computer names it. The newest model tells 24 hand gestures apart with 92% accuracy on recorded data. It is not connected to the VR apps yet; those use an earlier controller version.</p>
+            <p class="tech">GRU on hand-joint rotations. 926 test recordings from 2 held-out dates, scored once; logistic regression gets 89%.</p>
             <ul class="tags"><li>Unity</li><li>WebXR</li><li>ONNX</li></ul>
           </div>
         </article>
@@ -199,50 +198,52 @@
           </div>
           <p class="credit">Detail of Figure 4 (cropped) from the <a href="https://www.mdpi.com/2073-431X/14/10/413" target="_blank" rel="noopener noreferrer">paper<span class="sr"> (opens in a new window)</span></a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr"> (opens in a new window)</span></a>.</p>
           <div class="body">
-            <h3>Spatial COCO dataset</h3>
-            <p>A collection of pictures labelled with where objects are, for teaching and testing AI (see the <a href="#publications">paper</a>).</p>
+            <h3>SADAMB: spatial vision-language dataset</h3>
+            <p>Pictures labelled with where objects are, for teaching and testing AI (see the <a href="#publications">paper</a>).</p>
+            <p class="tech">179,170 images, 758K captions and 2.39M question-answer pairs, with new accuracy metrics and a six-model benchmark.</p>
             <ul class="tags"><li>Datasets</li><li>Transformers</li></ul>
           </div>
         </article>
 
         <article class="card project" data-reveal>
           <h3><a href="https://github.com/GiorgosPapado/spatial-vqa-public" target="_blank" rel="noopener noreferrer">Spatial visual question answering<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>Ask a question about a photo, such as &ldquo;is the bottle above the pizza?&rdquo;, and get an answer. On above, below and in-front-of questions, it matches the reference answers 95&ndash;99% of the time.</p>
+          <p>Ask a question about a photo, such as &ldquo;is the bottle above the pizza?&rdquo;, and get an answer. It is strong on above and below, but no better than guessing on left and right, so the tool answers those with rules instead.</p>
+          <p class="tech">BLIP. Exact match 0.55 averaged over six question types, against 0.30 without seeing the image. Reference answers come from rules, not people.</p>
           <ul class="tags"><li>PyTorch</li><li>BLIP</li></ul>
         </article>
 
         <article class="card project" data-reveal>
-          <h3><a href="https://github.com/GiorgosPapado/spatial-captioning" target="_blank" rel="noopener noreferrer">Spatial image captioning<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>Writes a sentence about where things are in a picture.</p>
-          <ul class="tags"><li>PyTorch</li><li>ViT</li><li>GPT-2</li></ul>
-        </article>
-
-        <article class="card project" data-reveal>
           <h3><a href="https://github.com/GiorgosPapado/efficient-inference" target="_blank" rel="noopener noreferrer">Latency-aware subnet search<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>Finds smaller, faster versions of a model that reads muscle signals to recognise hand gestures. The models reach 83&ndash;84% accuracy on people they never saw, and answer in under 3 milliseconds on an ordinary processor.</p>
+          <p>Finds smaller, faster versions of a model that reads muscle signals to recognise hand gestures. The models reach 83&ndash;84% accuracy on people they never saw, and answer in under 3 milliseconds on a laptop processor.</p>
+          <p class="tech">Once-for-All style transformer supernet. Tested on 5 held-out people, one training run.</p>
           <ul class="tags"><li>PyTorch</li><li>ONNX Runtime</li></ul>
         </article>
 
         <article class="card project" data-reveal>
           <h3><a href="https://github.com/GiorgosPapado/vit-thesis" target="_blank" rel="noopener noreferrer">MSc thesis: ViT for EMG gestures<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
           <p>Recognising hand gestures from the electrical signals in your muscles. The best model got 83% right on five gestures, against 62% for a classic method.</p>
+          <p class="tech">Pre-trained ViT against PCA + SVM, 43 people, tested on a separate recording session. Numbers are from the thesis; the cleaned-up code has not been re-run on the full data.</p>
           <ul class="tags"><li>PyTorch</li><li>ViT</li></ul>
         </article>
 
         <article class="card project" data-reveal>
+          <h3><a href="https://github.com/GiorgosPapado/edge-llm-greek" target="_blank" rel="noopener noreferrer">Offline Greek assistant on a phone<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
+          <p>How much a Greek-speaking assistant can do on a phone with no internet. Early work: in short tests on a Samsung Galaxy S25, a very small model wrote 98 tokens (word pieces) per second, and a larger one wrote 25 and answered questions fully offline.</p>
+          <p class="tech">Qwen3-0.6B and Gemma 4 E2B, 4-bit. One 48-token speed run each; questions were on invented documents.</p>
+          <ul class="tags"><li>llama.cpp</li><li>RAG</li><li>Flutter</li></ul>
+        </article>
+
+        <article class="card project wide" data-reveal>
           <figure class="visual">
             <video class="clip" src="assets/img/tower-defence.mp4" poster="assets/img/tower-defence-poster.webp" width="960" height="480" muted loop playsinline preload="none" aria-label="Gameplay: turrets fire on robot enemies and a large boss moving along a winding path."></video>
             <figcaption class="credit">Real gameplay: the trained AI places the turrets</figcaption>
           </figure>
-          <h3><a href="https://github.com/GiorgosPapado/Tower-Defence" target="_blank" rel="noopener noreferrer">Tower Defence with a learned AI<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>A game where a trained AI places the defences. It is also used to check that the game is balanced.</p>
-          <ul class="tags"><li>Unity</li><li>Evolution strategies</li></ul>
-        </article>
-
-        <article class="card project" data-reveal>
-          <h3><a href="https://github.com/GiorgosPapado/edge-llm-greek" target="_blank" rel="noopener noreferrer">Offline Greek assistant on a phone<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>How much a Greek-speaking assistant can do on a phone with no internet. A small model reached 98 tokens (word pieces) per second on a Samsung Galaxy S25.</p>
-          <ul class="tags"><li>llama.cpp</li><li>RAG</li><li>Flutter</li></ul>
+          <div class="body">
+            <h3><a href="https://github.com/GiorgosPapado/Tower-Defence" target="_blank" rel="noopener noreferrer">Tower Defence with a learned AI<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
+            <p>A game where a trained AI places the defences. Tests on an earlier version exposed a balance problem: the cheapest turret alone was enough to win.</p>
+            <p class="tech">Small neural network trained with evolution strategies. In those tests it tied with a tuned hand-written strategy; the current version is not evaluated yet.</p>
+            <ul class="tags"><li>Unity</li><li>Evolution strategies</li></ul>
+          </div>
         </article>
 
       </div>
@@ -289,6 +290,7 @@
           <span class="meta">G. Papadopoulos, A. Doumanoglou, D. Zarpalas &middot; Computer Graphics International (CGI), 2023</span>
         </li>
       </ul>
+      <p class="note more" data-reveal>Open data: <a href="https://doi.org/10.5281/zenodo.8027807" target="_blank" rel="noopener noreferrer">VRGestures dataset on Zenodo<span class="sr"> (opens in a new window)</span></a>. All my publications: <a href="https://orcid.org/0009-0006-1726-3714" target="_blank" rel="noopener noreferrer">ORCID<span class="sr"> (opens in a new window)</span></a>.</p>
     </section>
 
     <section class="wrap" id="education">
@@ -311,7 +313,7 @@
 
     <section class="wrap" id="contact">
       <h2 data-reveal>Contact</h2>
-      <p data-reveal>I am based in Thessaloniki, Greece. You can reach me on LinkedIn or GitHub, and download my CV.</p>
+      <p data-reveal>I am based in Thessaloniki, Greece. Send me a message here or connect on LinkedIn.</p>
       <p class="cta" data-reveal><a class="btn primary" href="https://www.linkedin.com/in/george-papadopoulos-a3419123a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<span class="sr"> (opens in a new window)</span></a>
         <a class="btn" href="https://github.com/GiorgosPapado" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (opens in a new window)</span></a>
         <a class="btn" href="assets/Georgios_Papadopoulos_CV.pdf" download>Download CV (PDF)</a></p>
