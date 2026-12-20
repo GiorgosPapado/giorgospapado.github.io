@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>VR hand-gesture recognition - case study - Georgios Papadopoulos</title>
+  <meta name="description" content="How a data audit turned a weak VR gesture model into a 92% one.">
+  <link rel="canonical" href="https://gpapadopoulos.dev/work/vr-gestures.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f2a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%238fb0ff'%3EGP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/work.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a3c9a26c-699c-4cff-b6fa-63992796c46e" data-domains="gpapadopoulos.dev" data-do-not-track="true" data-exclude-hash="true"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><span class="monogram" aria-hidden="true">GP</span><span class="full">Georgios Papadopoulos</span></a>
+      <nav aria-label="Main"><a href="../#projects">All projects</a><a href="../#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap study">
+    <p class="kicker">Case study</p>
+    <h1>VR hand-gesture recognition</h1>
+    <p class="lead">Recognising 24 hand gestures from Meta Quest 2 hand tracking, and finding out why the first models were weak.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Sole developer; the dataset comes from my VRGestures work</dd></div><div><dt>Data</dt><dd>7,135 recordings, 24 classes</dd></div><div><dt>Stack</dt><dd>PyTorch, scikit-learn, ONNX, Unity, WebXR</dd></div><div><dt>Result</dt><dd>92% test accuracy (GRU)</dd></div></dl>
+    <section>
+      <h2>Problem</h2>
+      <p>VR users should be able to trigger actions with hand gestures. The goal was a small model that tells 24 gestures apart (11 per hand, plus two two-handed ones) and can be exported to ONNX for Unity and the browser.</p>
+    </section>
+    <section>
+      <h2>The finding that changed the project</h2>
+      <p>The first models were weak: about 0.48 validation macro-F1 for logistic regression and 0.43 for a GRU. Before tuning anything I audited all 7,158 recording files. In every one of them the 24 joint "positions" were exactly the same in every frame. They were a fixed bind-pose table, not tracked positions, so the models were really only seeing the movement of the hand root.</p><p>The finger pose was in the joint <em>rotations</em>. I rebuilt the features around them: 24 joint quaternions per hand plus the hand root relative to the headset, resampled to 64 steps (198 channels), and froze that definition before scoring the test set.</p>
+    </section>
+    <section>
+      <h2>Results</h2>
+      <div class="table"><table><thead><tr><th scope="col">Features</th><th scope="col">Logistic regression</th><th scope="col">GRU</th></tr></thead><tbody><tr><td>Old features (positions), validation</td><td>0.48</td><td>0.43</td></tr><tr><td>Rotations + root, validation</td><td>0.865</td><td>0.897</td></tr><tr><td>Rotations only, validation</td><td>0.818</td><td>0.881</td></tr><tr><td>Root only, validation</td><td>0.504</td><td>0.515</td></tr><tr><td><strong>Rotations + root, test accuracy</strong></td><td><strong>0.888</strong></td><td><strong>0.922</strong></td></tr></tbody></table></div><p>Validation figures are macro-F1. The test set is 926 recordings from 2 recording dates the models never saw, scored once. On the 5 right-hand gestures the paper reported (best 75.3%), the new features reach about 97% in date-grouped cross-validation. The setups differ, so that comparison is indicative only.</p>
+    </section>
+    <section>
+      <h2>Decisions</h2>
+      <ul><li><strong>Split by recording date.</strong> The files carry no participant ID, so a random split would let near-identical recordings of one session land on both sides.</li><li><strong>Test scored once</strong>, after the features were frozen and the hyper-parameters were chosen by cross-validation on the other 8 dates.</li><li><strong>Ablations before claims.</strong> The rotations-only and root-only runs show where the gain comes from.</li></ul>
+    </section>
+    <section>
+      <h2>Limits</h2>
+      <p>No participant independence is claimed: one person can appear on several dates. The GRU grid was widened after seeing earlier validation results, so its test score is not pre-registered. No confidence intervals were computed, and the weakest classes reach only 65 to 74% recall. The exported ONNX model (about 52k parameters, matching PyTorch to 1.4e-5) is not wired into the Unity and WebXR apps yet, and it has no "no gesture" class.</p>
+    </section>
+    <section>
+      <h2>Next</h2>
+      <p>Connect the model to the VR apps, add a "no gesture" class and calibrated probabilities, and record participant IDs so that generalisation to new people can be measured.</p>
+    </section>
+    <p class="cta"><a class="btn primary" href="https://github.com/GiorgosPapado/vr-gesture-recognition" target="_blank" rel="noopener noreferrer">Code and full results on GitHub<span class="sr"> (opens in a new window)</span></a> <a class="btn" href="../#projects">Back to all projects</a></p>
+  </main>
+</body>
+</html>

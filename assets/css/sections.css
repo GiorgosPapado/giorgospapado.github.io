@@ -18,6 +18,7 @@
 .card:hover::before { opacity: 1; }
 .card > * { position: relative; }
 .card p { margin: 0; color: var(--fg-2); }
+.card .study-link a { font-weight: 700; }
 .card .tech { font: 500 .78rem/1.55 var(--mono); }
 .card .tags { margin-top: auto; padding-top: 6px; }
 

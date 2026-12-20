@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Spatial visual question answering - case study - Georgios Papadopoulos</title>
+  <meta name="description" content="A vision-language model that cannot learn left from right, and the hybrid system built around it.">
+  <link rel="canonical" href="https://gpapadopoulos.dev/work/spatial-vqa.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f2a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%238fb0ff'%3EGP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/work.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a3c9a26c-699c-4cff-b6fa-63992796c46e" data-domains="gpapadopoulos.dev" data-do-not-track="true" data-exclude-hash="true"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><span class="monogram" aria-hidden="true">GP</span><span class="full">Georgios Papadopoulos</span></a>
+      <nav aria-label="Main"><a href="../#projects">All projects</a><a href="../#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap study">
+    <p class="kicker">Case study</p>
+    <h1>Spatial visual question answering</h1>
+    <p class="lead">Teaching a vision-language model to answer "is the bottle above the pizza?", and what to do when it cannot learn left and right.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Sole developer; extends my SADAMB paper</dd></div><div><dt>Data</dt><dd>53,704 question-answer pairs on 7,441 COCO images</dd></div><div><dt>Stack</dt><dd>PyTorch, BLIP, Mask R-CNN, ZoeDepth</dd></div><div><dt>Result</dt><dd>0.545 exact match vs 0.301 baseline</dd></div></dl>
+    <section>
+      <h2>Problem</h2>
+      <p>Vision-language models are weak at spatial relations. I generated training questions automatically: a detector finds the objects, a depth model estimates which is in front, and hand-written rules turn the geometry into questions and answers. I then fine-tuned BLIP on them. Every score below measures agreement with those rule labels, not human ground truth.</p>
+    </section>
+    <section>
+      <h2>Results</h2>
+      <div class="table"><table><thead><tr><th scope="col">Question type (test)</th><th scope="col">Exact match</th></tr></thead><tbody><tr><td>Above / below</td><td>0.96 / 0.99</td></tr><tr><td>In front / behind</td><td>0.95 / 0.89</td></tr><tr><td><strong>Left / right</strong></td><td><strong>0.47 / 0.50</strong></td></tr><tr><td>Counting one class</td><td>0.84</td></tr><tr><td>All six types, averaged</td><td>0.545 (95% CI 0.520 to 0.573)</td></tr><tr><td>Baseline: question text only, no image</td><td>0.301</td></tr></tbody></table></div><p>The test set (2,366 questions, 339 images) was scored once.</p>
+    </section>
+    <section>
+      <h2>Debugging left and right</h2>
+      <ul><li><strong>Were the labels wrong?</strong> No. On the validation set, 0 of 8,302 left/right relations disagree with the box positions.</li><li><strong>Does the model look at position at all?</strong> Mirroring an image should flip almost every left/right answer. It changed only 11 to 16% of them.</li><li><strong>Four attempted fixes:</strong> unfreezing the vision encoder, horizontal-flip augmentation, both together, and a longer unfrozen run. None reached the pre-set goal of 30% of answers flipping on mirrored images.</li></ul>
+    </section>
+    <section>
+      <h2>The decision</h2>
+      <p>I stopped tuning and made the system hybrid. Left/right and "where" questions go to the rule pipeline that made the labels, and everything else goes to BLIP. Each answer says which source produced it. In a first-pass check of 40 rule answers, 31 were correct, 6 failed because the detector named the wrong object, and 3 were unclear. None failed because of the rules themselves. One judge did that check, and a person has not yet repeated it.</p><p>The trade-off is speed: on a GPU, the rule route takes 0.3 to 0.6 s per question against under 0.1 s for BLIP.</p>
+    </section>
+    <section>
+      <h2>Limits</h2>
+      <p>Labels come from rules, so detector mistakes become label mistakes. "Where" questions score only 0.10 because they need exact compound answers. The results come from one training run, and no human-labelled test set exists yet.</p>
+    </section>
+    <section>
+      <h2>Next</h2>
+      <p>Check whether the model can learn left and right from a few hundred images at all, give the model explicit position input, build a hand-labelled test set, and release the labels as an open dataset.</p>
+    </section>
+    <p class="cta"><a class="btn primary" href="https://github.com/GiorgosPapado/spatial-vqa-public" target="_blank" rel="noopener noreferrer">Code and full results on GitHub<span class="sr"> (opens in a new window)</span></a> <a class="btn" href="../#projects">Back to all projects</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>A learned builder for a tower defence game - case study - Georgios Papadopoulos</title>
+  <meta name="description" content="A tower defence AI that tied a simple baseline, and the balance problem it exposed.">
+  <link rel="canonical" href="https://gpapadopoulos.dev/work/tower-defence.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f2a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%238fb0ff'%3EGP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/work.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a3c9a26c-699c-4cff-b6fa-63992796c46e" data-domains="gpapadopoulos.dev" data-do-not-track="true" data-exclude-hash="true"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><span class="monogram" aria-hidden="true">GP</span><span class="full">Georgios Papadopoulos</span></a>
+      <nav aria-label="Main"><a href="../#projects">All projects</a><a href="../#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap study">
+    <p class="kicker">Case study</p>
+    <h1>A learned builder for a tower defence game</h1>
+    <p class="lead">A small AI that places turrets, built as a balance-testing tool, and what it revealed about the game.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Engine</dt><dd>Unity, C#</dd></div><div><dt>Method</dt><dd>Evolution strategies, a 2,713-parameter network</dd></div><div><dt>Result</dt><dd>Tied a tuned baseline; exposed a balance problem</dd></div></dl>
+    <section>
+      <h2>Problem</h2>
+      <p>Balancing a tower defence game by hand is slow. The idea was an AI that plays the game, so that changes in prices or enemy health can be tested automatically.</p>
+    </section>
+    <section>
+      <h2>Approach</h2>
+      <ul><li><strong>Policy:</strong> a small neural network that chooses a turret type and slot once per second, with illegal moves masked out.</li><li><strong>Training:</strong> evolution strategies written in C# and run inside Unity in batch mode. The usual toolkit, ML-Agents, did not support this Unity version.</li><li><strong>Evaluation:</strong> 30 unseen seeds per setting, enemy health from x1.0 to x1.7, against three baselines: random, a simple heuristic and a tuned heuristic.</li></ul>
+    </section>
+    <section>
+      <h2>Results</h2>
+      <p>The trained AI beat random play at every setting and beat the simple heuristic from x1.3 upwards. Against the tuned heuristic, which only builds the cheapest turret, both won 30 out of 30 at every setting, and the AI kept fewer lives at x1.5 and x1.7.</p><p>An ablation explained why: with only the cheapest turret, every policy won, even random. With only missiles or only lasers, every policy lost. The game was effectively solved by spamming one turret.</p>
+    </section>
+    <section>
+      <h2>Lesson</h2>
+      <p>A learned agent has to beat a cheap, competent baseline before its results mean anything. Against the simple heuristic it looked clearly better. Once a tuned baseline was added the advantage disappeared, and the real finding was a balance problem in the game.</p>
+    </section>
+    <section>
+      <h2>Limits and next</h2>
+      <p>One map, one training run, and a narrow training range. The game has since been redesigned and the AI retrained, but the new version has not been evaluated yet. Next: rebalance the turrets, then evaluate again on a harder setting where the baseline no longer wins every game.</p>
+    </section>
+    <p class="cta"><a class="btn primary" href="https://github.com/GiorgosPapado/Tower-Defence" target="_blank" rel="noopener noreferrer">Code and full results on GitHub<span class="sr"> (opens in a new window)</span></a> <a class="btn" href="../#projects">Back to all projects</a></p>
+  </main>
+</body>
+</html>

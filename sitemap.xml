@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gpapadopoulos.dev/</loc></url>
+  <url><loc>https://gpapadopoulos.dev/work/vr-gestures.html</loc></url>
+  <url><loc>https://gpapadopoulos.dev/work/spatial-vqa.html</loc></url>
+  <url><loc>https://gpapadopoulos.dev/work/efficient-inference.html</loc></url>
+  <url><loc>https://gpapadopoulos.dev/work/vit-thesis.html</loc></url>
+  <url><loc>https://gpapadopoulos.dev/work/edge-llm-greek.html</loc></url>
+  <url><loc>https://gpapadopoulos.dev/work/tower-defence.html</loc></url>
 </urlset>
