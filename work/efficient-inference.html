@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Latency-aware model search for muscle-signal gestures - case study - Georgios Papadopoulos</title>
+  <meta name="description" content="One training run, many speed budgets: a latency-aware model search for EMG gesture recognition.">
+  <link rel="canonical" href="https://gpapadopoulos.dev/work/efficient-inference.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f2a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%238fb0ff'%3EGP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/work.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a3c9a26c-699c-4cff-b6fa-63992796c46e" data-domains="gpapadopoulos.dev" data-do-not-track="true" data-exclude-hash="true"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><span class="monogram" aria-hidden="true">GP</span><span class="full">Georgios Papadopoulos</span></a>
+      <nav aria-label="Main"><a href="../#projects">All projects</a><a href="../#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap study">
+    <p class="kicker">Case study</p>
+    <h1>Latency-aware model search for muscle-signal gestures</h1>
+    <p class="lead">Train once, then pick the most accurate model that fits any device's speed budget.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Data</dt><dd>UCI EMG Data for Gestures, 36 people</dd></div><div><dt>Stack</dt><dd>PyTorch, ONNX Runtime, evolutionary search</dd></div><div><dt>Result</dt><dd>0.83 to 0.84 accuracy on unseen people, under 3 ms</dd></div></dl>
+    <section>
+      <h2>Problem</h2>
+      <p>A gesture model for an armband has to run within a latency budget, and that budget changes with each headset or phone. Training a separate model for every budget is expensive. The question was how to get a good model for any budget from a single training run.</p>
+    </section>
+    <section>
+      <h2>Approach</h2>
+      <ul><li><strong>One elastic transformer</strong> (a Once-for-All style supernet) whose depth, width, attention heads and feed-forward size can all shrink. About 100 million sub-networks, from 58k to 1.2M parameters, share one set of weights. Training took 31 minutes on a laptop GPU.</li><li><strong>Measured, not estimated, latency:</strong> 150 sub-networks exported to ONNX and timed on a laptop CPU, from 0.33 to 2.57 ms.</li><li><strong>A latency predictor</strong> that replaces timing during the search, followed by an evolutionary search over 1,770 architectures in 18 minutes.</li></ul>
+    </section>
+    <section>
+      <h2>Results</h2>
+      <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Result</th></tr></thead><tbody><tr><td>Latency predictor error (5-fold CV)</td><td>3.9% (vs 17.1% from parameter count, 15.1% from operation count)</td></tr><tr><td>Rank agreement with measured latency</td><td>Spearman 0.994</td></tr><tr><td>Test accuracy, 5 unseen people, 5 sub-networks</td><td>0.827 to 0.842</td></tr><tr><td>Weakest gestures</td><td>Radial and ulnar wrist deviation, recall 0.67 to 0.74</td></tr></tbody></table></div><p>The predictor's error is smaller than the timing noise itself, which has a median of 13.3% per architecture. The test set was scored once, for five sub-networks fixed in advance.</p>
+    </section>
+    <section>
+      <h2>What did not work out</h2>
+      <p>The check that searched sub-networks rank like the same models trained on their own was stopped after 4 of 10 models. With 4 points the rank correlation is uninformative, so I make no claim either way.</p>
+    </section>
+    <section>
+      <h2>When not to use this</h2>
+      <p>If you need one model at one known budget, train that model directly. In the 4 comparisons, a standalone model came within about 1.5 points of the supernet. The latency table also has to be measured again on the real device, because a laptop CPU is only a stand-in.</p>
+    </section>
+    <section>
+      <h2>Limits</h2>
+      <p>Single seed, 5 test people, no confidence interval, and latency measured on a shared laptop. The 1.5-point spread between the five tested models does not rank them.</p>
+    </section>
+    <p class="cta"><a class="btn primary" href="https://github.com/GiorgosPapado/efficient-inference" target="_blank" rel="noopener noreferrer">Code and full results on GitHub<span class="sr"> (opens in a new window)</span></a> <a class="btn" href="../#projects">Back to all projects</a></p>
+  </main>
+</body>
+</html>
