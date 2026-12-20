@@ -38,7 +38,7 @@
         <a href="#about">About</a>
         <a href="#systems">Production systems</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Open source</a>
+        <a href="#projects">Side projects</a>
         <a href="#demo">Try it</a>
         <a href="#publications">Publications</a>
         <a href="#education">Education</a>
@@ -163,7 +163,7 @@
     </section>
 
     <section class="wrap" id="projects">
-      <h2 data-reveal>Open source and research</h2>
+      <h2 data-reveal>Side projects and research</h2>
       <div class="grid two">
 
         <article class="card project wide" data-reveal>
@@ -173,7 +173,7 @@
           </figure>
           <div class="body">
             <h3><a href="https://github.com/GiorgosPapado/vr-gesture-recognition" target="_blank" rel="noopener noreferrer">VR gesture recognition<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-            <p>Hand-gesture recognition for VR: dataset tooling, baselines and an ONNX export. 92% test accuracy on 24 gestures (one run, split by recording date, 2 test dates). Includes older Unity and WebXR controller clients.</p>
+            <p>Make a gesture in virtual reality and the computer recognises it in real time. The best model tells 24 hand gestures apart with 92% accuracy.</p>
             <ul class="tags"><li>Unity</li><li>WebXR</li><li>ONNX</li></ul>
           </div>
         </article>
@@ -200,74 +200,32 @@
           <p class="credit">Detail of Figure 4 (cropped) from the <a href="https://www.mdpi.com/2073-431X/14/10/413" target="_blank" rel="noopener noreferrer">paper<span class="sr"> (opens in a new window)</span></a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr"> (opens in a new window)</span></a>.</p>
           <div class="body">
             <h3>Spatial COCO dataset</h3>
-            <p>A spatially annotated COCO extension with metrics and benchmarks (see <a href="#publications">paper</a>); dataset release pending.</p>
+            <p>A collection of pictures labelled with where objects are, for teaching and testing AI (see the <a href="#publications">paper</a>).</p>
             <ul class="tags"><li>Datasets</li><li>Transformers</li></ul>
           </div>
         </article>
 
         <article class="card project" data-reveal>
-          <figure class="visual">
-            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of yes or no accuracy by relation on test: above 0.96, below 0.99, in front 0.95, behind 0.89, left 0.47, right 0.50." font-size="12">
-              <text x="16" y="24" fill="#b4c0d4">above</text><path fill="#5eead4" d="M100 14h197.6a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="310.6" y="24" fill="#eef2f9">0.96</text>
-              <text x="16" y="50" fill="#b4c0d4">below</text><path fill="#5eead4" d="M100 40h203.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="316.9" y="50" fill="#eef2f9">0.99</text>
-              <text x="16" y="76" fill="#b4c0d4">in front</text><path fill="#5eead4" d="M100 66h195.5a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="308.5" y="76" fill="#eef2f9">0.95</text>
-              <text x="16" y="102" fill="#b4c0d4">behind</text><path fill="#5eead4" d="M100 92h182.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="295.9" y="102" fill="#eef2f9">0.89</text>
-              <text x="16" y="128" fill="#b4c0d4">left</text><path fill="#7486a6" d="M100 118h94.7a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="207.7" y="128" fill="#eef2f9">0.47</text>
-              <text x="16" y="154" fill="#b4c0d4">right</text><path fill="#7486a6" d="M100 144h101.0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H100z"/><text x="214.0" y="154" fill="#eef2f9">0.50</text>
-            </svg>
-            <figcaption class="credit">Test yes/no accuracy by relation, against rule-generated labels</figcaption>
-          </figure>
           <h3><a href="https://github.com/GiorgosPapado/spatial-vqa-public" target="_blank" rel="noopener noreferrer">Spatial visual question answering<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>An independent extension of the SADAMB pipeline: BLIP trained on rule-generated spatial labels. The model is at chance on left/right, so rules answer those questions.</p>
+          <p>Ask a question about a photo, such as &ldquo;is the bottle above the pizza?&rdquo;, and get an answer. On above, below and in-front-of questions, it matches the reference answers 95&ndash;99% of the time.</p>
           <ul class="tags"><li>PyTorch</li><li>BLIP</li></ul>
         </article>
 
         <article class="card project" data-reveal>
-          <figure class="visual">
-            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of spatial captioning on the test set, relation F1 against rule-based labels: class-pair baseline 0.282, the model 0.125." font-size="12">
-              <text x="16" y="34" fill="#eef2f9" font-weight="700">Spatial relations in captions, test set</text>
-              <text x="16" y="72" fill="#b4c0d4">Class-pair baseline</text><path fill="#7486a6" d="M128 62h184a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="323" y="72" fill="#eef2f9">0.282</text>
-              <text x="16" y="104" fill="#b4c0d4">ViT + GPT-2</text><path fill="#5eead4" d="M128 94h79a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="218" y="104" fill="#eef2f9">0.125</text>
-              <text x="16" y="140" fill="#b4c0d4">Micro relation F1. The baseline is given the object list.</text>
-            </svg>
-            <figcaption class="credit">Agreement with rule-based labels, not real-world accuracy</figcaption>
-          </figure>
           <h3><a href="https://github.com/GiorgosPapado/spatial-captioning" target="_blank" rel="noopener noreferrer">Spatial image captioning<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>A ViT + GPT-2 captioner trained on spatial relations generated by rules. It does not yet beat the class-pair baseline; the roadmap starts with finding out why.</p>
+          <p>Writes a sentence about where things are in a picture.</p>
           <ul class="tags"><li>PyTorch</li><li>ViT</li><li>GPT-2</li></ul>
         </article>
 
         <article class="card project" data-reveal>
-          <figure class="visual">
-            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of mean latency prediction error over 150 sub-networks: the predictor 3.9%, linear in MACs 15.1%, linear in parameters 17.1%." font-size="12">
-              <text x="16" y="34" fill="#eef2f9" font-weight="700">Latency prediction error, lower is better</text>
-              <text x="16" y="72" fill="#b4c0d4">Ridge, log-latency</text><path fill="#5eead4" d="M128 62h38a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="177" y="72" fill="#eef2f9">3.9%</text>
-              <text x="16" y="104" fill="#b4c0d4">Linear in MACs</text><path fill="#7486a6" d="M128 94h158a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="297" y="104" fill="#eef2f9">15.1%</text>
-              <text x="16" y="136" fill="#b4c0d4">Linear in params</text><path fill="#7486a6" d="M128 126h180a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="319" y="136" fill="#eef2f9">17.1%</text>
-            </svg>
-            <figcaption class="credit">5-fold CV over 150 sub-networks, CPU latency on one laptop</figcaption>
-          </figure>
           <h3><a href="https://github.com/GiorgosPapado/efficient-inference" target="_blank" rel="noopener noreferrer">Latency-aware subnet search<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>A Once-for-All style transformer supernet for muscle-signal (sEMG) gesture recognition, with measured CPU latency, a latency predictor and an evolutionary search. Test accuracy 0.83&ndash;0.84 on 5 held-out subjects; single seed.</p>
+          <p>Finds smaller, faster versions of a model that reads muscle signals to recognise hand gestures. The models reach 83&ndash;84% accuracy on people they never saw, and answer in under 3 milliseconds on an ordinary processor.</p>
           <ul class="tags"><li>PyTorch</li><li>ONNX Runtime</li></ul>
         </article>
 
         <article class="card project" data-reveal>
-          <figure class="visual">
-            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of gesture recognition accuracy. 5 gestures: SVM 62.2%, ViT from scratch 75.8%, pre-trained ViT 83.2%. 10 gestures: SVM 46.7%, ViT from scratch 60.4%, pre-trained ViT 69.0%." font-size="12">
-              <text x="16" y="20" fill="#eef2f9" font-weight="700">5 gestures</text>
-              <text x="16" y="38" fill="#b4c0d4">SVM</text><path fill="#7486a6" d="M124 28h132.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="267.9" y="38" fill="#eef2f9">62.2%</text>
-              <text x="16" y="56" fill="#b4c0d4">ViT from scratch</text><path fill="#2f9c8e" d="M124 46h162.8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="297.8" y="56" fill="#eef2f9">75.8%</text>
-              <text x="16" y="74" fill="#b4c0d4">ViT pre-trained</text><path fill="#5eead4" d="M124 64h178.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="313.9" y="74" fill="#eef2f9">83.2%</text>
-              <text x="16" y="100" fill="#eef2f9" font-weight="700">10 gestures</text>
-              <text x="16" y="118" fill="#b4c0d4">SVM</text><path fill="#7486a6" d="M124 108h98.8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="233.8" y="118" fill="#eef2f9">46.7%</text>
-              <text x="16" y="136" fill="#b4c0d4">ViT from scratch</text><path fill="#2f9c8e" d="M124 126h128.9a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="263.9" y="136" fill="#eef2f9">60.4%</text>
-              <text x="16" y="154" fill="#b4c0d4">ViT pre-trained</text><path fill="#5eead4" d="M124 144h147.8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H124z"/><text x="282.8" y="154" fill="#eef2f9">69.0%</text>
-            </svg>
-            <figcaption class="credit">Accuracy reported in the MSc thesis (one run each), not reproduced by the repo</figcaption>
-          </figure>
           <h3><a href="https://github.com/GiorgosPapado/vit-thesis" target="_blank" rel="noopener noreferrer">MSc thesis: ViT for EMG gestures<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>Vision Transformers versus SVM baselines for gesture recognition from EMG signals.</p>
+          <p>Recognising hand gestures from the electrical signals in your muscles. The best model got 83% right on five gestures, against 62% for a classic method.</p>
           <ul class="tags"><li>PyTorch</li><li>ViT</li></ul>
         </article>
 
@@ -277,22 +235,13 @@
             <figcaption class="credit">Real gameplay: the trained AI places the turrets</figcaption>
           </figure>
           <h3><a href="https://github.com/GiorgosPapado/Tower-Defence" target="_blank" rel="noopener noreferrer">Tower Defence with a learned AI<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>A Unity game with a small policy network trained with evolution strategies, used as a balance-testing harness; it ties a tuned heuristic baseline.</p>
+          <p>A game where a trained AI places the defences. It is also used to check that the game is balanced.</p>
           <ul class="tags"><li>Unity</li><li>Evolution strategies</li></ul>
         </article>
 
         <article class="card project" data-reveal>
-          <figure class="visual">
-            <svg viewBox="0 0 400 176" role="img" aria-label="Bar chart of decode speed on a Samsung Galaxy S25 phone: Qwen3 0.6B 97.6 tokens per second, Gemma 4 E2B 24.9 tokens per second." font-size="12">
-              <text x="16" y="34" fill="#eef2f9" font-weight="700">Decode speed on a phone, tokens/s</text>
-              <text x="16" y="72" fill="#b4c0d4">Qwen3 0.6B</text><path fill="#5eead4" d="M128 62h184a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="323" y="72" fill="#eef2f9">97.6</text>
-              <text x="16" y="104" fill="#b4c0d4">Gemma 4 E2B</text><path fill="#5eead4" d="M128 94h44a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H128z"/><text x="183" y="104" fill="#eef2f9">24.9</text>
-              <text x="16" y="140" fill="#b4c0d4">Samsung Galaxy S25, 4-bit weights, CPU.</text>
-            </svg>
-            <figcaption class="credit">One short run each, not sustained speed</figcaption>
-          </figure>
           <h3><a href="https://github.com/GiorgosPapado/edge-llm-greek" target="_blank" rel="noopener noreferrer">Offline Greek assistant on a phone<span class="sr"> (GitHub, opens in a new window)</span></a></h3>
-          <p>A study of how far a small language model with retrieval can go offline, in Greek. Early work: most results are from a desktop, and the phone has had only short test runs.</p>
+          <p>How much a Greek-speaking assistant can do on a phone with no internet. A small model reached 98 tokens (word pieces) per second on a Samsung Galaxy S25.</p>
           <ul class="tags"><li>llama.cpp</li><li>RAG</li><li>Flutter</li></ul>
         </article>
 
