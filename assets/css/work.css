@@ -22,3 +22,16 @@
 .study td { color: var(--fg-2); }
 .study .cta { margin-top: 3rem; }
 @media (max-width: 600px) { .facts { grid-template-columns: 1fr; } }
+
+/* Bar chart above the Results table (built from the table by assets/js/results-chart.js) */
+.chart-fig { margin: 0 0 1rem; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
+.chart-fig svg { width: 100%; height: auto; }
+.chart-fig svg text { font-family: var(--sans); }
+.chart-fig .c-s0 { fill: var(--warm); }
+.chart-fig .c-s1 { fill: var(--accent); }
+.chart-fig .c-hi { fill: rgba(94, 234, 212, .08); stroke: var(--accent); stroke-width: 1; }
+.chart-fig .c-leg { fill: var(--fg-2); font-size: 12px; font-weight: 600; }
+.chart-fig .c-label { fill: var(--fg-2); font-size: 12.5px; }
+.chart-fig .c-strong { fill: var(--fg); font-weight: 800; }
+.chart-fig .c-val { fill: var(--fg); font: 600 11.5px var(--mono); }
+.chart-fig figcaption { margin-top: 8px; font-size: .85rem; color: var(--fg-2); }
