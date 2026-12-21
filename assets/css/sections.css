@@ -127,16 +127,80 @@ details p { margin-top: 10px; }
 .statement-big strong:last-of-type { color: var(--accent); }
 .statement-sub { max-width: 52ch; margin: 0; font-size: 1.15rem; color: var(--fg-2); }
 
-/* Schematic illustrations at the top of the AgroApps cards */
-.card-visual { position: relative; aspect-ratio: 16 / 9; margin-bottom: 4px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
-.card-visual svg { display: block; width: 100%; height: 100%; }
-.card-visual svg text { font-family: var(--sans); }
-.card-visual .s-bg { fill: var(--bg); }
-.card-visual .s-card { fill: #172033; }
-.card-visual .s-acc-s { fill: none; stroke: var(--accent); stroke-width: 1.5; }
-.card-visual .s-warm-f { fill: var(--warm); }
-.card-visual .s-acc-f, .card-visual .s-acc { fill: var(--accent); }
-.card-visual .s-chip { fill: rgba(94, 234, 212, .14); }
-.card-visual .s-dark { fill: #04211c; font-weight: 700; }
-.card-visual .s-fg { fill: var(--fg); }
-.card-visual .s-dim { fill: var(--fg-2); }
+/* Illustrations at the top of the AgroApps cards (chat, map, leaf area, computer vision) */
+.card-visual { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; margin-bottom: 4px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.card-visual > svg, svg.vz-panel { display: block; width: 100%; height: 100%; }
+.card-visual svg text:not([font-family]) { font-family: var(--sans); }
+.card-visual [hidden] { display: none; }
+
+/* Panels (carousel): only the active one is shown; the first one is active without JavaScript */
+.vz-stage { position: absolute; inset: 0; }
+.vz-panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.vz-panel.is-active { opacity: 1; visibility: visible; }
+.vz-dots { position: absolute; z-index: 2; top: 0; right: 4px; display: flex; align-items: center; height: max(26px, 8.4cqw); }
+.vz-dot { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.vz-dot::before { content: ""; width: 7px; height: 7px; border-radius: 4px; background: var(--fg-2); opacity: .5; transition: width .25s, background .25s, opacity .25s; }
+.vz-dot:hover::before { opacity: .9; }
+.vz-dot[aria-current="true"]::before { width: 16px; background: var(--accent); opacity: 1; }
+
+/* Steps of an animation: shown by default, so the finished picture is the fallback */
+[data-a="show"], [data-a="seq"] > * { opacity: var(--p, 1); }
+.vz-html [data-a="show"] { transform: translateY(calc((1 - var(--p, 1)) * .6em)); }
+
+/* Chat panels */
+.vz-html .vz-panel { display: flex; flex-direction: column; font-size: 10px; font-size: 3.05cqw; line-height: 1.3; color: var(--fg); background: linear-gradient(180deg, #0f1728, var(--bg)); }
+.vz-head { display: flex; align-items: center; gap: .6em; flex: none; height: max(26px, 8.4cqw); padding: 0 76px 0 .9em; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .03); white-space: nowrap; }
+.vz-head b { font-size: 1.05em; }
+.vz-av { width: 1.6em; height: 1.6em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b8fff2, var(--accent) 45%, #1f8f86); box-shadow: 0 0 0 .2em rgba(94, 234, 212, .16); }
+.vz-live { display: inline-flex; align-items: center; gap: .4em; padding: .1em .65em; border-radius: 99px; background: rgba(94, 234, 212, .1); color: var(--accent); font-size: .85em; font-weight: 600; }
+.vz-live::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--accent); }
+@container (max-width: 360px) { .vz-live { display: none; } }
+.vz-body { display: flex; flex-direction: column; flex: 1; gap: .45em; min-height: 0; padding: .6em .8em .6em; }
+.vz-msg { position: relative; margin: 0; max-width: 88%; padding: .45em .7em; border-radius: .9em; }
+.vz-user { align-self: flex-end; border: 1px solid rgba(251, 191, 106, .55); border-bottom-right-radius: .25em; background: #2a2217; color: var(--fg); font-weight: 600; }
+.vz-bot { align-self: flex-start; border: 1px solid rgba(94, 234, 212, .35); border-bottom-left-radius: .25em; background: #172033; }
+.vz-w.h { visibility: hidden; }
+.vz-w.c { color: var(--accent); font-weight: 700; }
+.vz-typing { position: absolute; left: .75em; top: .75em; display: flex; gap: .3em; opacity: var(--p, 0); }
+.vz-typing i { width: .4em; height: .4em; border-radius: 50%; background: var(--accent); opacity: .6; }
+:root:not(.paused) .vz-typing i { animation: vz-blink 1s infinite; }
+.vz-typing i:nth-child(2) { animation-delay: .15s; }
+.vz-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes vz-blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.vz-src { display: flex; flex-wrap: wrap; gap: .4em; }
+.vz-src span { display: inline-flex; align-items: center; padding: .12em .65em; border: 1px solid rgba(94, 234, 212, .3); border-radius: 99px; background: rgba(94, 234, 212, .1); color: var(--accent); font-size: .85em; font-weight: 600; white-space: nowrap; }
+.vz-src span::before { content: ""; width: .5em; height: .65em; margin-right: .45em; border: 1.5px solid currentColor; border-radius: 1px; }
+.vz-ret { padding: .4em .55em; border: 1px solid var(--line); border-radius: .7em; background: rgba(255, 255, 255, .03); }
+.vz-ret small { display: block; margin-bottom: .2em; color: var(--fg-2); font-size: .78em; letter-spacing: .06em; text-transform: uppercase; }
+.vz-doc { display: grid; grid-template-columns: 1fr 32%; align-items: center; gap: .6em; padding: 0 .35em; border-radius: .4em; color: var(--fg-2); font-size: .86em; }
+.vz-doc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vz-doc b { display: block; height: .42em; overflow: hidden; border-radius: 9px; background: rgba(255, 255, 255, .08); }
+.vz-doc i { display: block; width: calc(var(--w) * var(--p, 1) * 100%); height: 100%; background: var(--fg-2); opacity: .55; }
+.vz-doc.on { background: rgba(94, 234, 212, .1); color: var(--fg); }
+.vz-doc.on i { background: var(--accent); opacity: 1; }
+.vz-check { justify-content: center; }
+.vz-sent { position: relative; padding: .35em .6em .35em 2em; border: 1px solid var(--line); border-radius: .6em; background: rgba(255, 255, 255, .03); }
+.vz-sent.bad.on { border-color: rgba(251, 191, 106, .5); background: rgba(251, 191, 106, .07); }
+.vz-sent.bad.on .vz-text { color: var(--fg-2); text-decoration: line-through; text-decoration-color: var(--warm); }
+.vz-mark { position: absolute; left: .5em; top: .4em; display: grid; place-items: center; width: 1.1em; height: 1.1em; border-radius: 50%; opacity: 0; }
+.vz-mark.on, .vz-tag.on { opacity: 1; }
+.vz-mark svg { width: .8em; height: .8em; }
+.vz-mark.ok { background: rgba(94, 234, 212, .18); color: var(--accent); }
+.vz-mark.warn { background: rgba(251, 191, 106, .2); color: var(--warm); }
+.vz-tag { display: inline-block; margin-left: .3em; padding: .02em .55em; border-radius: 99px; font-size: .8em; font-style: normal; font-weight: 600; white-space: nowrap; opacity: 0; }
+.vz-tag.ok { background: rgba(94, 234, 212, .12); color: var(--accent); }
+.vz-tag.warn { background: rgba(251, 191, 106, .16); color: var(--warm); }
+.vz-foot { margin: 0; color: var(--fg-2); font-size: .92em; text-align: center; }
+.vz-foot b { color: var(--accent); }
+
+/* Layer switch on the leaf area map */
+.vz-chips { position: absolute; z-index: 2; left: 2cqw; top: calc((8.75cqw - 24px) / 2); display: flex; gap: 6px; }
+.vz-chip { height: 24px; padding: 0 .8em; border: 1px solid var(--line); border-radius: 99px; background: rgba(10, 14, 23, .8); color: var(--fg-2); font: 700 11px var(--sans); cursor: pointer; }
+.vz-chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(94, 234, 212, .14); color: var(--accent); }
+.vz-chip:hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .vz-panel, .vz-dot::before { transition: none; } }
+/* Phones: give the chat more height so its text can be larger */
+@media (max-width: 520px) {
+  .card-visual[data-visual="rag"] { aspect-ratio: 4 / 3.4; }
+  .card-visual[data-visual="rag"] .vz-html .vz-panel { font-size: 3.9cqw; }
+}

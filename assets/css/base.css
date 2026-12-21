@@ -143,6 +143,12 @@ main { padding-bottom: 96px; }
 .pause { position: fixed; right: 14px; bottom: 14px; z-index: 12; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(17, 24, 39, .92); color: var(--fg); font: 600 .8rem var(--sans); cursor: pointer; }
 .pause:hover { border-color: var(--accent); }
 .pause[hidden] { display: none; }
+/* Phones: a small round icon so it does not cover card text; the label stays the accessible name */
+@media (max-width: 760px) {
+  .pause { right: 10px; bottom: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; font-size: 0; }
+  .pause::before { content: ""; width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
+  .pause[aria-pressed="true"]::before { width: 0; height: 0; border-inline: 0; border-block: 6px solid transparent; border-left: 10px solid currentColor; margin-left: 3px; }
+}
 .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
