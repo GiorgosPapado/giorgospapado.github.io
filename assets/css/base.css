@@ -21,7 +21,7 @@
   --accent: #5eead4;        /* about 13:1 on --bg */
   --warm: #fbbf6a;          /* about 12:1 on --bg */
   --max: 1040px;
-  --reveal: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1);
+  --reveal: opacity .35s ease, translate .35s ease;
   --header-h: 64px;
   --sans: "Manrope", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -89,13 +89,24 @@ section.wrap { padding-top: 88px; padding-bottom: 8px; }
 .hero-grid > :last-child { order: -1; padding-bottom: 64px; }
 /* Cut-out photo: stands on the section's bottom edge, with a glow behind it and a fade below. */
 .figure { position: relative; align-self: end; }
-.figure::before { content: ""; position: absolute; inset: -4% -22% 18%; background: radial-gradient(closest-side, rgba(94, 234, 212, .09), transparent); }
-.portrait { position: relative; display: block; width: auto; max-width: min(36vw, 430px); height: clamp(440px, 46vw, 620px); object-fit: contain; object-position: bottom; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.figure::before { content: ""; position: absolute; inset: 8% -8% 18%; background: radial-gradient(closest-side, rgba(94, 234, 212, .05), transparent); }
+.portrait { position: relative; display: block; width: auto; max-width: min(36vw, 430px); height: clamp(440px, 46vw, 620px); object-fit: contain; object-position: bottom;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 98%), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent 98%), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
 .name { margin: 0; font: 600 .95rem var(--mono); color: var(--accent); }
 .kicker { margin: 4px 0 18px; color: var(--fg-2); font-weight: 600; }
 .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 1.1rem; }
 .hero h1 .accent { color: var(--accent); }
 .lead { max-width: 60ch; color: var(--fg-2); font-size: 1.1rem; margin: 0; }
+
+/* Key numbers under the hero buttons */
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin: 2rem 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid var(--line); }
+.stats-row li { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.stats-row strong { font: 800 clamp(1.9rem, 3.4vw, 2.7rem)/1 var(--sans); letter-spacing: -0.03em; color: var(--accent); }
+.stats-row span { font-size: .85rem; line-height: 1.35; color: var(--fg-2); }
 
 /* Entrance: plain CSS, so there is no script-driven flash and the text is never hidden if scripts fail */
 .hero h1, .hero .lead, .hero .cta, .hero .name, .hero .kicker, .portrait { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
@@ -107,8 +118,8 @@ section.wrap { padding-top: 88px; padding-bottom: 8px; }
 
 main { padding-bottom: 96px; }
 
-/* Scroll reveal: only elements below the fold are hidden, and only by JS */
-.will-reveal { opacity: 0; translate: 0 24px; }
+/* Scroll reveal: only elements below the fold are dimmed, and only by JS. Calm: nearly visible, short move. */
+.will-reveal { opacity: .85; translate: 0 8px; }
 [data-reveal] { transition: var(--reveal); }
 [data-reveal].revealed { opacity: 1; translate: none; }
 
@@ -121,6 +132,9 @@ main { padding-bottom: 96px; }
   .hero-grid > :last-child { order: 0; padding-bottom: 48px; }
   .figure { justify-self: center; }
   .portrait { height: 300px; max-width: 100%; }
+  .stats-row { gap: 12px; }
+  .stats-row strong { font-size: 1.6rem; }
+  .stats-row span { font-size: .78rem; }
   .top nav { justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 24px; }
   section.wrap { padding-top: 64px; }
 }

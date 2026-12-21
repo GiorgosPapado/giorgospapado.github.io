@@ -119,3 +119,24 @@ details p { margin-top: 10px; }
 .contact-form button:disabled { opacity: .6; cursor: progress; transform: none; }
 .contact-form .form-status { margin: 0; min-height: 1.65em; color: var(--warm); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Statement between About and Selected work */
+.statement-block { padding: 96px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: radial-gradient(60% 120% at 20% 0%, rgba(94, 234, 212, .07), transparent 70%); }
+.statement-big { max-width: 22ch; margin: 0 0 1.2rem; font-size: clamp(2.1rem, 6.4vw, 4.4rem); font-weight: 300; line-height: 1.08; letter-spacing: -0.03em; color: var(--fg-2); }
+.statement-big strong { font-weight: 800; color: var(--fg); }
+.statement-big strong:last-of-type { color: var(--accent); }
+.statement-sub { max-width: 52ch; margin: 0; font-size: 1.15rem; color: var(--fg-2); }
+
+/* Schematic illustrations at the top of the AgroApps cards */
+.card-visual { position: relative; aspect-ratio: 16 / 9; margin-bottom: 4px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.card-visual svg { display: block; width: 100%; height: 100%; }
+.card-visual svg text { font-family: var(--sans); }
+.card-visual .s-bg { fill: var(--bg); }
+.card-visual .s-card { fill: #172033; }
+.card-visual .s-acc-s { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.card-visual .s-warm-f { fill: var(--warm); }
+.card-visual .s-acc-f, .card-visual .s-acc { fill: var(--accent); }
+.card-visual .s-chip { fill: rgba(94, 234, 212, .14); }
+.card-visual .s-dark { fill: #04211c; font-weight: 700; }
+.card-visual .s-fg { fill: var(--fg); }
+.card-visual .s-dim { fill: var(--fg-2); }
