@@ -29,7 +29,7 @@ chrome --headless --no-pdf-header-footer --print-to-pdf=<repo>/assets/Giorgos_Pa
 The contact form's payload and sending logic (`tests/contact.test.js`, no real network) and the matcher behind the "Draw a gesture" demo (the ten gestures of the VRGestures paper: C, e, S, L, D, V, M, O, > and infinity) are tested with Node's built-in runner:
 
 ```
-node --test tests/
+node --test
 ```
 
 It is a small template matcher in the style of the $1 recogniser, written for this page. It is not the VR gesture model.
