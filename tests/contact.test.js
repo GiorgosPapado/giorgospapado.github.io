@@ -1,7 +1,7 @@
 // Pins the pure parts of assets/js/contact.js: the Web3Forms payload and
 // sendMessage with an injected fetch (success, API failure, non-JSON reply,
 // network error, timeout, honeypot). Never makes a real network request.
-// Run: node --test tests/
+// Run: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildPayload, sendMessage } from "../assets/js/contact.js";

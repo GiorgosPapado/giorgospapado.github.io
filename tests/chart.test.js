@@ -1,6 +1,6 @@
 // Pins the pure chart functions: data taken from a results table, the SVG
 // (every number shown, accessible summary, escaped labels). No DOM needed.
-// Run: node --test tests/
+// Run: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chartSvg, chartSummary, extractChartData } from "../assets/js/chart.js";

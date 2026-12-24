@@ -3,7 +3,7 @@
 // scaled, shifted, reversed, rotated by 10 degrees, squashed, noisy and wobbly;
 // O and infinity from any start point; look-alikes (U, N, Z, <, lines, scribbles)
 // are never named as a gesture; empty, tiny and NaN strokes are reported.
-// Pure, needs only Node. Run: node --test tests/
+// Pure, needs only Node. Run: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GESTURES, NAMES, describe, exampleBox, exampleStroke, pathLength, recognize, resample } from "../assets/js/recognizer.js";
